@@ -13,9 +13,11 @@ GitHub Pages chỉ phục vụ tệp tĩnh. Tài khoản ở chế độ này đ
 
 ## Nhập đề bằng AI và chia sẻ lên GitHub
 
-Trong ứng dụng, có thể tải PDF, Word `.docx`, TXT, CSV hoặc JSON (tối đa 100 MB mỗi tệp). PDF và DOCX được trích văn bản ngay trên trình duyệt; nội dung sẽ được gửi tới nhà cung cấp AI đang chọn để phân tích. Tài liệu PDF dạng ảnh cần OCR trước, và Word `.doc` cũ cần lưu lại thành `.docx`. Bấm **AI phân tích & nhập câu hỏi** để trích câu hỏi trắc nghiệm, đáp án và lời giải. Câu mới sẽ được AI chấm độ khó; câu cũ chưa chấm có thể quét bằng nút **AI chấm độ khó** trong Ngân hàng đề. Các thao tác AI cần API key và có thể tiêu tốn hạn mức của nhà cung cấp.
+Trong ứng dụng, có thể tải PDF, Word `.docx`, TXT, CSV hoặc JSON (tối đa 100 MB mỗi tệp). PDF có lớp chữ và DOCX được trích văn bản ngay trên trình duyệt. PDF scan ảnh sẽ tự OCR tiếng Việt/Anh trong trình duyệt; OCR chỉ xử lý tối đa 30 trang đầu. Chỉ phần văn bản trích xuất được gửi tới nhà cung cấp AI đang chọn để phân tích, không gửi tệp PDF gốc cho OCR. Word `.doc` cũ cần lưu lại thành `.docx`. Bấm **AI phân tích & nhập câu hỏi** để trích câu hỏi trắc nghiệm, đáp án và lời giải. Câu mới sẽ được AI chấm độ khó; câu cũ chưa chấm có thể quét bằng nút **AI chấm độ khó** trong Ngân hàng đề. Các thao tác AI cần API key và có thể tiêu tốn hạn mức của nhà cung cấp.
 
 Ở **Đăng đề lên kho**, nút chọn tệp nhận JSON/PDF/DOCX/TXT/CSV và đưa câu hỏi vào bộ đề trước khi xuất bản. Đăng trực tiếp cần GitHub token có quyền **Contents: Read & Write** cho repository và branch đã cấu hình. Các đề đưa lên repository là công khai; không tải lên tài liệu có thông tin riêng tư.
+
+Trong **Ngân hàng đề → Đề bản thân**, tạo đề có tên hoặc nhập tài liệu thành một đề riêng (có thể bỏ chọn để nhập câu rời). Mở đề để xem đáp án, lời giải và độ khó; người tạo có thể sửa/xóa câu, chấm độ khó từng câu hoặc toàn đề, rồi chủ động xác nhận chia sẻ lên GitHub. Metadata đề được lưu cùng bank JSON khi đồng bộ.
 
 Chức năng đăng nhập và lưu tiến độ cloud chưa được cấu hình: GitHub Pages không cung cấp backend, do đó tài khoản và dữ liệu học tập chưa đồng bộ giữa thiết bị. Cần tạo backend/auth (chẳng hạn Supabase hoặc Firebase), cấu hình project và quyền truy cập trước khi chuyển dữ liệu người dùng lên cloud.
 
