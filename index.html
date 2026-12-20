@@ -39,6 +39,8 @@
 
   <!-- PDF.js (Nhập đề từ file .pdf) -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Mammoth (Trích văn bản từ file Word .docx) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 
   <style>
     /* ============================================================
@@ -519,8 +521,8 @@
     <div class="modal-surface bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📥 Nhập đề từ file hoặc dán văn bản</h3>
-          <p class="text-xs text-slate-500">Hỗ trợ .txt, .csv, .json, .pdf (tự nhận diện câu ABCD, Đúng/Sai & Toán trả lời ngắn)</p>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📥 Nhập đề từ PDF, Word hoặc văn bản</h3>
+          <p class="text-xs text-slate-500">Hỗ trợ PDF, Word .docx, TXT, CSV, JSON; AI trích câu hỏi, đáp án và lời giải</p>
         </div>
         <button onclick="closeImportModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">✕</button>
       </div>
@@ -2538,7 +2540,7 @@
             <div class="pt-2 flex flex-wrap gap-2">
               <button onclick="switchTab('exam')" class="bg-white text-slate-900 hover:opacity-95 font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow">🚀 Vào phòng thi</button>
               <button onclick="openExamBrowserModal()" class="bg-white/20 hover:bg-white/30 border border-white/30 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm">🌐 Duyệt đề ngoài</button>
-              <button onclick="openImportModal()" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm">📥 Nhập file PDF/TXT</button>
+              <button onclick="openImportModal()" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm">📥 Tải đề PDF/Word</button>
               <button onclick="openAiGenModal()" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm">✨ AI tự tạo đáp án</button>
               <button onclick="openSubjectModal()" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm">＋ Môn học</button>
             </div>
@@ -2621,7 +2623,7 @@
           <!-- Bộ lọc tìm kiếm -->
           <div class="azota-card p-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
-              <input type="text" value="${escapeHtml(state.search)}" oninput="state.search=this.value;renderBankList()" placeholder="Tìm câu hỏi, mã câu, chương, đáp án..." class="lg:col-span-4 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none" />
+              <input type="text" value="${escapeHtml(state.search)}" oninput="state.search=this.value;renderBankList()" placeholder="Tìm câu hỏi, mã câu, chương, đáp án..." class="lg:col-span-3 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none" />
               <select onchange="state.filterSubject=this.value;renderBankList()" class="lg:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">${renderSubjectSelectOptions(state.filterSubject, true)}</select>
               <select onchange="state.filterType=this.value;renderBankList()" class="lg:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
                 <option value="all" ${state.filterType === 'all' ? 'selected' : ''}>Tất cả dạng</option>
@@ -2636,7 +2638,8 @@
                 <option value="warning" ${state.filterAudit === 'warning' ? 'selected' : ''}>⚠ Cảnh báo</option>
                 <option value="ok" ${state.filterAudit === 'ok' ? 'selected' : ''}>✓ Đã kiểm</option>
               </select>
-              <button onclick="batchGenerateAllMathMcq()" class="lg:col-span-2 px-3 py-2 rounded-xl border border-brand-border bg-brand-light text-brand text-xs font-bold">🎲 Sinh ABCD Toán</button>
+              <button onclick="batchGenerateAllMathMcq()" class="lg:col-span-1 px-2 py-2 rounded-xl border border-brand-border bg-brand-light text-brand text-xs font-bold">🎲 ABCD</button>
+              <button onclick="scanUnratedBankQuestions()" class="lg:col-span-2 px-2 py-2 rounded-xl border border-purple-200 bg-purple-50 text-purple-800 text-xs font-bold">✨ AI chấm độ khó (${state.bank.filter(q => !q.hidden && !q.difficultyScore).length})</button>
             </div>
           </div>
 
@@ -2676,6 +2679,7 @@
                 ${getSubjectBadge(q.subject)}
                 ${getTypeBadge(q)}
                 ${getAuditBadge(q)}
+                ${q.difficultyScore ? getDifficultyBadge(q.difficulty, q.difficultyScore) : ''}
                 ${q.chapter ? `<span class="text-[11px] text-slate-500">${escapeHtml(q.chapter)}</span>` : ''}
                 ${q.hidden ? `<span class="px-2 py-0.5 rounded bg-slate-500/20 text-slate-400 text-[10px] font-bold">Đã ẩn</span>` : ''}
               </div>
@@ -2716,6 +2720,7 @@
             `}
 
             ${q.auditNote ? `<div class="text-[11px] px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800">⚠ <strong>Lưu ý kiểm định:</strong> ${escapeHtml(q.auditNote)}</div>` : ''}
+            ${q.difficultyReason ? `<div class="text-[11px] text-slate-500"><strong>AI đánh giá độ khó:</strong> ${escapeHtml(q.difficultyReason)}</div>` : ''}
             ${q.explanation ? `<div class="text-xs text-slate-500"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>` : ''}
           </div>
         `;
@@ -4047,6 +4052,7 @@
     function saveQuestionFromModal() {
       syncQDraftText();
       const d = window._qDraft;
+      const isNewQuestion = !state.editingId;
       if (!d.question.trim()) { showToast('Vui lòng nhập nội dung câu hỏi.', 'warning'); return; }
       if (d.type === 'short_math') {
         const ans = document.getElementById('qmShortAns')?.value.trim();
@@ -4077,11 +4083,12 @@
       }
       saveBank();
       closeQuestionModal();
-      showToast(state.editingId ? 'Đã cập nhật câu hỏi!' : 'Đã thêm câu hỏi mới!', 'success');
+      showToast(isNewQuestion ? 'Đã thêm câu hỏi mới!' : 'Đã cập nhật câu hỏi!', 'success');
       renderCurrentTab();
+      if (isNewQuestion) void autoAssessQuestionDifficulty([d]);
     }
 
-    // --- IMPORT FILE (.txt/.csv/.json/.pdf) ---
+    // --- IMPORT FILE (PDF / DOCX / TEXT / JSON) ---
     function openImportModal() {
       const box = document.getElementById('importModalBody');
       box.innerHTML = `
@@ -4091,58 +4098,214 @@
             <select id="impSubject" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">${renderSubjectSelectOptions(state.subjects[0]?.id || 'toan', false)}</select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Chọn file (.txt, .csv, .json, .pdf)</label>
-            <input type="file" accept=".txt,.csv,.json,.pdf" onchange="handleImportFile(event)" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-light file:text-brand file:font-bold" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tải đề từ máy (.pdf, .docx, .txt, .csv, .json)</label>
+            <input type="file" accept=".pdf,.docx,.doc,.txt,.csv,.json" onchange="handleImportFile(event)" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-light file:text-brand file:font-bold" />
           </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Hoặc dán trực tiếp văn bản câu hỏi vào đây:</label>
-          <textarea id="impTextArea" rows="8" placeholder="Ví dụ:\nCâu 1: Thủ đô Việt Nam là?\nA. TP.HCM\nB. Hà Nội\nC. Đà Nẵng\nD. Huế\nĐáp án: B\n\nHoặc câu ngắn:\nTính 2 + 2 = ? | 4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
-        </div>
-        <div class="flex justify-end gap-2">
+        <div id="impFileStatus" class="hidden text-xs p-3 rounded-xl border"></div>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <summary class="cursor-pointer text-xs font-bold text-slate-700">Hoặc dán văn bản thủ công</summary>
+          <textarea id="impTextArea" rows="6" placeholder="Dán nội dung câu hỏi tại đây..." class="mt-3 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
+          <button onclick="parseAndImportText()" class="mt-2 px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold">Nhập theo định dạng có sẵn</button>
+        </details>
+        <div class="flex flex-wrap justify-end gap-2">
           <button onclick="closeImportModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold">Đóng</button>
-          <button onclick="parseAndImportText()" class="btn-primary px-5 py-2 rounded-xl text-xs font-bold">📥 Phân tích & Nhập vào kho</button>
+          <button id="analyzeImportBtn" onclick="analyzeAndImportFileText()" class="btn-primary px-5 py-2 rounded-xl text-xs font-bold">✨ AI phân tích & nhập câu hỏi</button>
         </div>
       `;
       document.getElementById('importModal').classList.remove('hidden');
     }
     function closeImportModal() { document.getElementById('importModal').classList.add('hidden'); }
 
+    async function extractImportFileText(file) {
+      const name = file.name.toLowerCase();
+      if (name.endsWith('.doc')) {
+        throw new Error('Định dạng Word .doc cũ chưa được hỗ trợ. Hãy lưu tệp thành .docx rồi tải lại.');
+      }
+      if (name.endsWith('.pdf')) {
+        if (typeof pdfjsLib === 'undefined') throw new Error('Chưa tải được PDF.js. Hãy kiểm tra kết nối mạng rồi thử lại.');
+        const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+        const pages = [];
+        for (let i = 1; i <= Math.min(pdf.numPages, 30); i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          pages.push(content.items.map(item => item.str).join(' '));
+        }
+        return pages.join('\n\n');
+      }
+      if (name.endsWith('.docx')) {
+        if (typeof mammoth === 'undefined') throw new Error('Chưa tải được bộ đọc Word. Hãy kiểm tra kết nối mạng rồi thử lại.');
+        const result = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+        return result.value || '';
+      }
+      if (name.endsWith('.json')) return await file.text();
+      if (/\.(txt|csv)$/i.test(name)) return await file.text();
+      throw new Error('Định dạng chưa hỗ trợ. Hãy tải PDF, Word .docx, TXT, CSV hoặc JSON.');
+    }
+
     async function handleImportFile(ev) {
       const file = ev.target.files?.[0];
       if (!file) return;
       const name = file.name.toLowerCase();
       try {
+        if (file.size > 25 * 1024 * 1024) throw new Error('File vượt quá 25 MB. Hãy tách nhỏ tài liệu rồi thử lại.');
         if (name.endsWith('.json')) {
           const data = JSON.parse(await file.text());
           const list = Array.isArray(data) ? data : (data.questions || []);
           if (!list.length) { showToast('File JSON không chứa mảng câu hỏi.', 'warning'); return; }
-          ensureMcqForQuestions(list);
-          state.bank = [...list, ...state.bank];
+          const subject = document.getElementById('impSubject')?.value || state.subjects[0]?.id || 'toan';
+          const imported = list.filter(q => q && typeof q.question === 'string').map(q => ({
+            ...q, id: q.id || uid('IMP'), subject: q.subject || subject
+          }));
+          if (!imported.length) { showToast('Không tìm thấy câu hỏi hợp lệ trong JSON.', 'warning'); return; }
+          ensureMcqForQuestions(imported);
+          state.bank = [...imported, ...state.bank];
           saveBank();
           closeImportModal();
-          showToast(`Đã nhập ${list.length} câu từ JSON!`, 'success');
+          showToast(`Đã nhập ${imported.length} câu từ JSON! Đang chấm độ khó...`, 'success');
+          void autoAssessQuestionDifficulty(imported);
           renderBankTab();
           return;
         }
-        if (name.endsWith('.pdf')) {
-          if (typeof pdfjsLib === 'undefined') { showToast('Chưa tải được thư viện PDF.js, thử dán văn bản trực tiếp.', 'warning'); return; }
-          showToast('Đang đọc nội dung PDF...', 'info');
-          const buf = await file.arrayBuffer();
-          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-          let fullText = '';
-          for (let i = 1; i <= Math.min(pdf.numPages, 30); i++) {
-            const page = await pdf.getPage(i);
-            const content = await page.getTextContent();
-            fullText += content.items.map(it => it.str).join(' ') + '\n\n';
-          }
-          document.getElementById('impTextArea').value = fullText;
-          showToast(`Đã trích văn bản từ ${pdf.numPages} trang PDF. Bấm "Phân tích & Nhập".`, 'success');
-          return;
+        const text = await extractImportFileText(file);
+        const area = document.getElementById('impTextArea');
+        if (area) area.value = text;
+        const status = document.getElementById('impFileStatus');
+        if (status) {
+          status.className = 'text-xs p-3 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800';
+          status.textContent = `Đã đọc "${file.name}" (${text.length.toLocaleString('vi-VN')} ký tự). Bấm AI phân tích để trích câu hỏi và đáp án.`;
         }
-        document.getElementById('impTextArea').value = await file.text();
-        showToast('Đã đọc file văn bản. Bấm "Phân tích & Nhập".', 'info');
       } catch (e) { showToast('Lỗi đọc file: ' + e.message, 'error'); }
+      finally { ev.target.value = ''; }
+    }
+
+    async function extractQuestionsWithAI(rawText, subject) {
+      const text = String(rawText || '').trim();
+      if (!text) throw new Error('Tệp không có văn bản để phân tích. PDF scan ảnh cần OCR trước khi tải lên.');
+      if (text.length > 60000) throw new Error('Tài liệu có hơn 60.000 ký tự. Hãy chia nhỏ tệp để AI phân tích chính xác.');
+      const chunks = [];
+      let chunk = '';
+      text.split(/\n+/).forEach(line => {
+        if (chunk.length && chunk.length + line.length + 1 > 12000) {
+          chunks.push(chunk);
+          chunk = '';
+        }
+        for (let offset = 0; offset < line.length; offset += 12000) {
+          const part = line.slice(offset, offset + 12000);
+          if (chunk.length + part.length + 1 > 12000) {
+            chunks.push(chunk);
+            chunk = '';
+          }
+          chunk += `${chunk ? '\n' : ''}${part}`;
+        }
+      });
+      if (chunk) chunks.push(chunk);
+      const questions = [];
+      for (let i = 0; i < chunks.length; i++) {
+        const res = await callUnifiedAI(
+          `Môn học: ${getSubjectName(subject)}\nTài liệu (${i + 1}/${chunks.length}):\n${chunks[i]}`,
+          'Bạn là giáo viên trích xuất đề thi. Từ tài liệu, chỉ tạo câu hỏi trắc nghiệm có đủ 4 lựa chọn A-D. Giải câu hỏi để xác định đáp án đúng; không bịa dữ kiện ngoài tài liệu. Bỏ qua phần không phải câu hỏi hoặc không đủ dữ kiện. Tối đa 20 câu mỗi phần. Chỉ trả JSON theo dạng {"questions":[{"question":"...","chapter":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}]}. answerIndex là số 0-3.',
+          null,
+          true
+        );
+        if (!Array.isArray(res.json?.questions)) throw new Error('AI trả dữ liệu không đúng định dạng danh sách câu hỏi.');
+        res.json.questions.forEach(item => {
+          const opts = Array.isArray(item.options) ? item.options.map(x => String(x || '').trim()) : [];
+          const answerIndex = Number(item.answerIndex);
+          if (typeof item.question !== 'string' || !item.question.trim() || opts.length !== 4 || opts.some(x => !x) || !Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex > 3) return;
+          questions.push({
+            id: uid('AIIMP'), subject, chapter: String(item.chapter || 'Nhập từ tài liệu'),
+            type: 'abcd', question: item.question.trim(), options: opts,
+            answerIndex, verifiedAnswer: answerIndex, explanation: String(item.explanation || ''),
+            auditStatus: 'ok'
+          });
+        });
+      }
+      if (!questions.length) throw new Error('AI không nhận diện được câu trắc nghiệm đủ 4 lựa chọn và đáp án.');
+      return questions;
+    }
+
+    async function autoAssessQuestionDifficulty(questions, notify = true) {
+      const pending = (questions || []).filter(q => q && !q.difficultyScore);
+      if (!pending.length) return true;
+      try {
+        let scored = 0;
+        const bySubject = new Map();
+        pending.forEach(q => {
+          const subject = q.subject || 'toan';
+          if (!bySubject.has(subject)) bySubject.set(subject, []);
+          bySubject.get(subject).push(q);
+        });
+        for (const [subject, subjectQuestions] of bySubject) {
+          for (let offset = 0; offset < subjectQuestions.length; offset += 10) {
+            const batch = subjectQuestions.slice(offset, offset + 10);
+            const promptQuestions = batch.map((q, index) => ({
+              index: index + 1,
+              question: q.question,
+              type: q.type,
+              options: q.options || [],
+              answer: q.verifiedAnswer ?? q.answerText ?? q.answerIndex ?? ''
+            }));
+            const res = await callUnifiedAI(
+              `Môn học: ${getSubjectName(subject)}\nĐánh giá các câu sau:\n${JSON.stringify(promptQuestions)}`,
+              'Đánh giá độ khó TỪNG câu theo kiến thức cần dùng, số bước và độ phức tạp. Chỉ trả JSON {"items":[{"index":1,"difficulty":"Dễ"|"Trung bình"|"Khó"|"Chuyên sâu","difficultyScore":1,"difficultyReason":"ngắn gọn"}]}. Điểm từ 1 đến 5.',
+              null,
+              true
+            );
+            if (!Array.isArray(res.json?.items)) throw new Error('AI trả về kết quả chấm độ khó không đúng định dạng.');
+            res.json.items.forEach(item => {
+              if (!item || typeof item !== 'object') return;
+              const idx = Number(item.index) - 1;
+              const q = batch[idx];
+              const rawScore = Number(item.difficultyScore);
+              if (!q || !Number.isFinite(rawScore) || rawScore < 1 || rawScore > 5) return;
+              const score = Math.max(1, Math.min(5, rawScore));
+              q.difficulty = ['Dễ', 'Trung bình', 'Khó', 'Chuyên sâu'].includes(item.difficulty) ? item.difficulty : (score < 2 ? 'Dễ' : score < 3.5 ? 'Trung bình' : score < 4.5 ? 'Khó' : 'Chuyên sâu');
+              q.difficultyScore = score;
+              q.difficultyReason = String(item.difficultyReason || '');
+              q.difficultyBy = `AI ${res.provider} (${res.model})`;
+              scored++;
+            });
+          }
+        }
+        saveBank();
+        if (state.activeTab === 'bank') renderBankTab();
+        if (notify) showToast(`AI đã chấm độ khó ${scored}/${pending.length} câu hỏi.`, scored === pending.length ? 'success' : 'warning');
+        return scored === pending.length;
+      } catch (error) {
+        saveBank();
+        if (state.activeTab === 'bank') renderBankTab();
+        if (notify) showToast(`Câu hỏi đã được lưu nhưng AI chưa chấm được độ khó: ${error.message}`, 'warning');
+        return false;
+      }
+    }
+
+    async function scanUnratedBankQuestions() {
+      const pending = state.bank.filter(q => !q.hidden && !q.difficultyScore);
+      if (!pending.length) { showToast('Tất cả câu hỏi hiện có đã được chấm độ khó.', 'info'); return; }
+      showToast(`Đang gửi ${pending.length} câu chưa chấm cho AI...`, 'info');
+      await autoAssessQuestionDifficulty(pending);
+    }
+
+    async function analyzeAndImportFileText() {
+      const raw = document.getElementById('impTextArea')?.value || '';
+      const subject = document.getElementById('impSubject')?.value || state.subjects[0]?.id || 'toan';
+      const button = document.getElementById('analyzeImportBtn');
+      if (!raw.trim()) { showToast('Hãy tải file PDF/Word hoặc dán nội dung tài liệu trước.', 'warning'); return; }
+      if (button) { button.disabled = true; button.textContent = '⏳ AI đang phân tích...'; }
+      try {
+        const questions = await extractQuestionsWithAI(raw, subject);
+        state.bank = [...questions, ...state.bank];
+        saveBank();
+        closeImportModal();
+        renderBankTab();
+        showToast(`AI đã thêm ${questions.length} câu. Đang tự chấm độ khó...`, 'success');
+        void autoAssessQuestionDifficulty(questions);
+      } catch (e) {
+        showToast(`Không phân tích được tài liệu: ${e.message}`, 'error');
+      } finally {
+        if (button) { button.disabled = false; button.textContent = '✨ AI phân tích & nhập câu hỏi'; }
+      }
     }
 
     function parseAndImportText() {
@@ -4183,8 +4346,9 @@
       state.bank = [...added, ...state.bank];
       saveBank();
       closeImportModal();
-      showToast(`Đã nhập thành công ${added.length} câu hỏi!`, 'success');
+      showToast(`Đã nhập thành công ${added.length} câu hỏi! Đang chấm độ khó...`, 'success');
       renderBankTab();
+      void autoAssessQuestionDifficulty(added);
     }
 
     // --- AI TỰ TẠO ĐÁP ÁN TỪ CÂU HỎI ---
@@ -4256,9 +4420,11 @@
       if (!window._agDraft) return;
       state.bank.unshift(window._agDraft);
       saveBank();
+      const newQuestion = window._agDraft;
       closeAiGenModal();
       showToast('Đã thêm câu hỏi do AI tạo vào ngân hàng!', 'success');
       renderBankTab();
+      void autoAssessQuestionDifficulty([newQuestion]);
     }
 
     // --- TRUNG TÂM AI API ---
@@ -4305,8 +4471,8 @@
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">API Key</label>
                 <div class="flex gap-2">
-                  <input id="aiApiKeyInp" name="studylab-api-key-${p.id}" type="password" value="${escapeHtml(cfg.apiKey || '')}" placeholder="Dán API Key vào đây..." autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
-                  <button onclick="const i=document.getElementById('aiApiKeyInp');i.type=i.type==='password'?'text':'password'" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">👁</button>
+                  <input id="aiApiKeyInp" name="api-key-${p.id}" type="text" value="${escapeHtml(cfg.apiKey || '')}" placeholder="Dán API Key vào đây..." autocomplete="on" autocorrect="off" autocapitalize="off" spellcheck="false" style="-webkit-text-security:disc" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+                  <button type="button" aria-label="Hiện API key" onclick="const i=document.getElementById('aiApiKeyInp');const visible=i.style.webkitTextSecurity==='none';i.style.webkitTextSecurity=visible?'disc':'none';this.setAttribute('aria-label',visible?'Hiện API key':'Ẩn API key')" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">👁</button>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50 p-3">
@@ -4320,8 +4486,9 @@
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                 <div class="sm:col-span-7">
                   <label class="block text-xs font-bold text-slate-700 mb-1">Model</label>
-                  <input id="aiModelInp" list="aiModelPresets" type="text" value="${escapeHtml(cfg.model || p.defaultModel)}" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
-                  <datalist id="aiModelPresets">${(p.models || []).map(m => `<option value="${escapeHtml(m)}"></option>`).join('')}</datalist>
+                  <select id="aiModelInp" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono bg-white">
+                    ${[...new Set([cfg.model || p.defaultModel, ...(p.models || [])])].map(model => `<option value="${escapeHtml(model)}" ${model === (cfg.model || p.defaultModel) ? 'selected' : ''}>${escapeHtml(model)}</option>`).join('')}
+                  </select>
                 </div>
                 <div class="sm:col-span-5 flex items-end">
                   <button onclick="scanModelsForProvider('${p.id}')" class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-light text-brand text-xs font-bold">↻ Quét model khả dụng</button>
@@ -4377,10 +4544,16 @@
       log.textContent = 'Đang quét danh sách model khả dụng...';
       try {
         const models = await fetchAvailableModels(pid);
-        const dl = document.getElementById('aiModelPresets');
-        if (dl) dl.innerHTML = models.map(m => `<option value="${escapeHtml(m)}"></option>`).join('');
+        if (!models.length) throw new Error('Nhà cung cấp không trả về model khả dụng.');
+        const select = document.getElementById('aiModelInp');
+        if (select) {
+          const previous = select.value;
+          select.innerHTML = models.map(model => `<option value="${escapeHtml(model)}">${escapeHtml(model)}</option>`).join('');
+          select.value = models.includes(previous) ? previous : models[0];
+          saveAiProviderForm(pid, false);
+        }
         log.className = 'text-xs p-3 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-800';
-        log.textContent = `✓ Tìm thấy ${models.length} model khả dụng: ${models.slice(0, 6).join(', ')}...`;
+        log.textContent = `✓ Tìm thấy ${models.length} model. Danh sách khả dụng đã được cập nhật ở ô Model.`;
       } catch (e) {
         log.className = 'text-xs p-3 rounded-xl border bg-red-50 border-red-200 text-red-800';
         log.textContent = `✕ ${e.message}`;
@@ -5143,14 +5316,19 @@
       const apiUrl = `https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${filePath.split('/').map(encodeURIComponent).join('/')}`;
       const headers = { Accept: 'application/vnd.github+json', Authorization: `Bearer ${c.pat}`, 'Content-Type': 'application/json' };
       let sha = null;
-      try {
-        const chk = await fetch(`${apiUrl}?ref=${encodeURIComponent(c.branch || 'main')}`, { headers });
-        if (chk.ok) sha = (await chk.json()).sha || null;
-      } catch (_) {}
+      const chk = await fetch(`${apiUrl}?ref=${encodeURIComponent(c.branch || 'main')}`, { headers });
+      if (chk.ok) sha = (await chk.json()).sha || null;
+      else if (chk.status !== 404) {
+        const detail = await chk.json().catch(() => ({}));
+        throw new Error(`GitHub không thể đọc tệp (HTTP ${chk.status}): ${detail.message || 'Kiểm tra token, quyền Contents và branch.'}`);
+      }
       const body = { message: commitMessage, content: utf8ToBase64(JSON.stringify(contentObj, null, 2)), branch: c.branch || 'main' };
       if (sha) body.sha = sha;
       const res = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
-      if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
+      if (!res.ok) {
+        const detail = await res.json().catch(() => ({}));
+        throw new Error(`GitHub không tải được tệp (HTTP ${res.status}): ${detail.message || 'Kiểm tra token, quyền Contents: Read & Write và branch.'}`);
+      }
       return await res.json();
     }
     async function pushBankToGitHub() {
@@ -5178,6 +5356,9 @@
 
     let pubDraftDiff = { difficulty: 'Trung bình', difficultyScore: 3.0, difficultyBy: 'AI Azota', difficultyReason: 'Bạn có thể bấm AI đánh giá trước khi đăng.' };
     function openPublishSetModal() {
+      pubDraftDiff = { difficulty: 'Chưa đánh giá', difficultyScore: undefined, difficultyBy: 'Chưa đánh giá', difficultyReason: '' };
+      window._publishDraftQuestions = null;
+      window._publishDraftFileName = '';
       document.getElementById('publishSetBody').innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div><label class="block text-xs font-bold text-slate-700 mb-1">Môn câu hỏi</label><select id="pubSubject" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">${renderSubjectSelectOptions(state.filterSubject, true)}</select></div>
@@ -5185,8 +5366,14 @@
         </div>
         <div><label class="block text-xs font-bold text-slate-700 mb-1">Tên bộ đề *</label><input id="pubTitle" type="text" placeholder="vd: Bộ đề ôn thi Toán 12 giữa kỳ" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold" /></div>
         <div><label class="block text-xs font-bold text-slate-700 mb-1">Mô tả ngắn</label><textarea id="pubDesc" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+        <div class="rounded-xl border border-blue-200 bg-blue-50 p-3 space-y-2">
+          <label class="block text-xs font-bold text-blue-900">Tải bộ đề từ thiết bị (.json, .pdf, .docx, .txt, .csv)</label>
+          <input id="publishSetFile" type="file" accept=".json,.pdf,.docx,.doc,.txt,.csv" onchange="handlePublishSetFile(event)" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-white file:text-blue-800 file:font-bold" />
+          <div class="text-[11px] text-blue-800">AI sẽ trích câu hỏi, đáp án, giải thích và tự chấm độ khó. Nếu không chọn file, có thể đăng các câu trong kho cá nhân theo môn đã chọn.</div>
+          <div id="publishFileStatus" class="hidden text-xs p-2 rounded-lg border"></div>
+        </div>
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <div id="pubDiffPreview" class="text-xs">${getDifficultyBadge(pubDraftDiff.difficulty, pubDraftDiff.difficultyScore)}</div>
+          <div id="pubDiffPreview" class="text-xs">${pubDraftDiff.difficultyScore ? getDifficultyBadge(pubDraftDiff.difficulty, pubDraftDiff.difficultyScore) : '<span class="text-xs text-slate-500">Chưa đánh giá độ khó</span>'}</div>
           <button type="button" onclick="aiAssessPublishDraft()" class="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold">✨ AI chấm độ khó</button>
         </div>
         <div class="flex flex-wrap justify-end gap-2">
@@ -5198,22 +5385,85 @@
       document.getElementById('publishSetModal').classList.remove('hidden');
     }
     function closePublishSetModal() { document.getElementById('publishSetModal').classList.add('hidden'); }
-    async function aiAssessPublishDraft() {
-      const sub = document.getElementById('pubSubject')?.value || 'all';
-      const qs = state.bank.filter(q => !q.hidden && (sub === 'all' || q.subject === sub)).slice(0, 10);
-      if (!qs.length) return;
+
+    function getPublishSelectedQuestions() {
+      const subject = document.getElementById('pubSubject')?.value || 'all';
+      const source = Array.isArray(window._publishDraftQuestions)
+        ? window._publishDraftQuestions
+        : state.bank.filter(q => !q.hidden && (subject === 'all' || q.subject === subject));
+      return source.map(q => JSON.parse(JSON.stringify(q)));
+    }
+
+    async function handlePublishSetFile(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const status = document.getElementById('publishFileStatus');
+      const subject = document.getElementById('pubSubject')?.value || state.subjects[0]?.id || 'toan';
+      if (file.size > 25 * 1024 * 1024) {
+        showToast('File vượt quá 25 MB. Hãy tách nhỏ tài liệu rồi thử lại.', 'warning');
+        ev.target.value = '';
+        return;
+      }
+      if (status) {
+        status.className = 'text-xs p-2 rounded-lg border bg-blue-100 border-blue-200 text-blue-900';
+        status.textContent = `Đang đọc và phân tích "${file.name}"...`;
+      }
       try {
-        const res = await callUnifiedAI(qs.map(q => q.question).join('\n'), 'Đánh giá độ khó. Trả JSON: {"difficulty":"Dễ"|"Trung bình"|"Khó","difficultyScore":number,"difficultyReason":string}', null, true);
-        pubDraftDiff = { difficulty: res.json.difficulty || 'Trung bình', difficultyScore: Number(res.json.difficultyScore) || 3, difficultyBy: `AI ${res.provider}`, difficultyReason: res.json.difficultyReason || '' };
-        document.getElementById('pubDiffPreview').innerHTML = getDifficultyBadge(pubDraftDiff.difficulty, pubDraftDiff.difficultyScore);
+        const name = file.name.toLowerCase();
+        let questions;
+        if (name.endsWith('.json')) {
+          const data = JSON.parse(await file.text());
+          const list = Array.isArray(data) ? data : (data.questions || []);
+          if (!Array.isArray(list)) throw new Error('JSON cần chứa mảng questions.');
+          questions = list.filter(q => q && typeof q.question === 'string').map(q => ({
+            ...q, id: q.id || uid('PUB'), subject
+          }));
+        } else {
+          const text = await extractImportFileText(file);
+          questions = await extractQuestionsWithAI(text, subject);
+        }
+        if (!questions.length) throw new Error('Không tìm thấy câu hỏi hợp lệ trong tệp.');
+        window._publishDraftQuestions = ensureMcqForQuestions(questions);
+        window._publishDraftFileName = file.name;
+        if (status) {
+          status.className = 'text-xs p-2 rounded-lg border bg-emerald-50 border-emerald-200 text-emerald-800';
+          status.textContent = `✓ Đã nạp ${questions.length} câu từ "${file.name}". Bộ đề này sẽ dùng các câu vừa tải lên.`;
+        }
+        if (!document.getElementById('pubTitle')?.value.trim()) {
+          document.getElementById('pubTitle').value = file.name.replace(/\.[^.]+$/, '');
+        }
+        await aiAssessPublishDraft();
+      } catch (error) {
+        window._publishDraftQuestions = null;
+        if (status) {
+          status.className = 'text-xs p-2 rounded-lg border bg-red-50 border-red-200 text-red-800';
+          status.textContent = `✕ ${error.message}`;
+        }
+        showToast(`Không tải được bộ đề: ${error.message}`, 'error');
+      } finally {
+        ev.target.value = '';
+      }
+    }
+
+    async function aiAssessPublishDraft() {
+      const qs = getPublishSelectedQuestions().slice(0, 20);
+      if (!qs.length) { showToast('Chọn hoặc tải một bộ đề trước khi chấm.', 'warning'); return false; }
+      try {
+        const res = await callUnifiedAI(qs.map((q, i) => `${i + 1}. ${q.question}`).join('\n'), 'Đánh giá độ khó của toàn bộ bộ đề. Trả JSON: {"difficulty":"Dễ"|"Trung bình"|"Khó"|"Chuyên sâu","difficultyScore":number 1..5,"difficultyReason":string}', null, true);
+        const score = Number(res.json.difficultyScore);
+        if (!Number.isFinite(score) || score < 1 || score > 5) throw new Error('AI trả về điểm độ khó không hợp lệ.');
+        pubDraftDiff = { difficulty: res.json.difficulty || 'Trung bình', difficultyScore: score, difficultyBy: `AI ${res.provider}`, difficultyReason: res.json.difficultyReason || '' };
+        const preview = document.getElementById('pubDiffPreview');
+        if (preview) preview.innerHTML = getDifficultyBadge(pubDraftDiff.difficulty, pubDraftDiff.difficultyScore);
         showToast('AI đã đánh giá độ khó!', 'success');
-      } catch (e) { showToast(e.message, 'warning'); }
+        return true;
+      } catch (e) { showToast(e.message, 'warning'); return false; }
     }
     async function confirmPublishSet(pushNow) {
       const title = document.getElementById('pubTitle')?.value.trim();
       const sub = document.getElementById('pubSubject')?.value || 'all';
       if (!title) { showToast('Hãy đặt tên bộ đề.', 'warning'); return; }
-      const qs = state.bank.filter(q => !q.hidden && (sub === 'all' || q.subject === sub));
+      const qs = getPublishSelectedQuestions();
       if (!qs.length) { showToast('Không có câu hỏi ở môn này.', 'warning'); return; }
       const subObj = getSubject(sub === 'all' ? (qs[0]?.subject || 'toan') : sub);
       state.communityCatalog.unshift({
@@ -5223,7 +5473,7 @@
         author: state.settings.userName || 'Học viên', source: 'github', version: '1.0',
         description: document.getElementById('pubDesc')?.value.trim() || '',
         ...pubDraftDiff, ratingAvg: 0, ratingCount: 0, downloads: 1, updatedAt: toDateKey(), reviews: [],
-        questions: JSON.parse(JSON.stringify(qs))
+        questions: qs.map(q => ({ ...q, subject: subObj.id }))
       });
       saveCommunityCache();
       closePublishSetModal();

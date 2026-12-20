@@ -11,6 +11,14 @@ Workflow tại `.github/workflows/pages.yml` tự triển khai website khi có t
 
 GitHub Pages chỉ phục vụ tệp tĩnh. Tài khoản ở chế độ này được lưu trên trình duyệt hiện tại; mật khẩu chỉ lưu dưới dạng PBKDF2 hash. Đăng nhập Pages không đồng bộ giữa thiết bị và không tạo tệp tài khoản trên GitHub.
 
+## Nhập đề bằng AI và chia sẻ lên GitHub
+
+Trong ứng dụng, có thể tải PDF, Word `.docx`, TXT, CSV hoặc JSON. PDF và DOCX được trích văn bản ngay trên trình duyệt; nội dung sẽ được gửi tới nhà cung cấp AI đang chọn để phân tích. Tài liệu PDF dạng ảnh cần OCR trước, và Word `.doc` cũ cần lưu lại thành `.docx`. Bấm **AI phân tích & nhập câu hỏi** để trích câu hỏi trắc nghiệm, đáp án và lời giải. Câu mới sẽ được AI chấm độ khó; câu cũ chưa chấm có thể quét bằng nút **AI chấm độ khó** trong Ngân hàng đề. Các thao tác AI cần API key và có thể tiêu tốn hạn mức của nhà cung cấp.
+
+Ở **Đăng đề lên kho**, nút chọn tệp nhận JSON/PDF/DOCX/TXT/CSV và đưa câu hỏi vào bộ đề trước khi xuất bản. Đăng trực tiếp cần GitHub token có quyền **Contents: Read & Write** cho repository và branch đã cấu hình. Các đề đưa lên repository là công khai; không tải lên tài liệu có thông tin riêng tư.
+
+Chức năng đăng nhập và lưu tiến độ cloud chưa được cấu hình: GitHub Pages không cung cấp backend, do đó tài khoản và dữ liệu học tập chưa đồng bộ giữa thiết bị. Cần tạo backend/auth (chẳng hạn Supabase hoặc Firebase), cấu hình project và quyền truy cập trước khi chuyển dữ liệu người dùng lên cloud.
+
 ## Chạy máy chủ tài khoản mã hóa trên máy cá nhân
 
 Chế độ này tạo tệp kho tài khoản mã hóa riêng ngoài dự án. Máy chủ chỉ lắng nghe `127.0.0.1`, không mở cổng ra mạng.
