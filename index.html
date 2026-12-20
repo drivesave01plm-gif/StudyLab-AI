@@ -393,31 +393,10 @@
           </div>
         </button>
 
-        <!-- Desktop Navigation -->
-        <nav aria-label="Điều hướng chính" class="hidden xl:flex items-center gap-1 min-w-0 flex-1 overflow-x-auto whitespace-nowrap scrollbar-thin">
-          <button data-tab="bank" onclick="navigate('bank')" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-            <span>📚</span><span>Ngân hàng đề</span>
-            <span id="badgeBank" class="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-200/80 text-slate-700 font-mono">0</span>
-          </button>
-          <button data-tab="audit" onclick="navigate('audit')" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-            <span>🔍</span><span>Kiểm định AI</span>
-            <span id="badgeAudit" class="text-[10px] px-1.5 py-0.5 rounded-md bg-red-500/20 text-red-500 font-mono">0</span>
-          </button>
-          <button data-tab="exam" onclick="navigate('exam')" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-            <span>📝</span><span>Phòng thi</span>
-          </button>
-          <button data-tab="progress" onclick="navigate('progress')" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-            <span>📅</span><span>Tiến độ & Lịch</span>
-          </button>
-          <button data-tab="result" onclick="navigate('result')" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-            <span>📊</span><span>Kết quả</span>
-          </button>
-        </nav>
-
         <!-- Action Buttons -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- Nút tìm nhanh Ctrl+K -->
-          <button onclick="openCtrlK()" title="Tìm nhanh câu hỏi, đề thi & lệnh (Ctrl+K)" class="hidden 2xl:flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-white/50 text-xs text-slate-500 hover:border-brand transition">
+          <button onclick="openCtrlK()" title="Tìm nhanh câu hỏi, đề thi & lệnh (Ctrl+K)" class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-white/50 text-xs text-slate-500 hover:border-brand transition">
             <span>🔎 Tìm nhanh...</span>
             <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">CTRL K</span>
           </button>
@@ -451,13 +430,30 @@
         </div>
       </div>
 
+      <!-- Desktop Navigation -->
+      <nav aria-label="Điều hướng chính" class="hidden xl:flex items-center gap-1 overflow-x-auto whitespace-nowrap scrollbar-thin border-t border-slate-200/70 py-2">
+        <button data-tab="bank" onclick="navigate('bank')" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+          <span>📚</span><span>Ngân hàng đề</span>
+          <span id="badgeBank" class="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-200/80 text-slate-700 font-mono">0</span>
+        </button>
+        <button data-tab="audit" onclick="navigate('audit')" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+          <span>🔍</span><span>Kiểm định AI</span>
+          <span id="badgeAudit" class="text-[10px] px-1.5 py-0.5 rounded-md bg-red-500/20 text-red-500 font-mono">0</span>
+        </button>
+        <button data-tab="exam" onclick="navigate('exam')" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+          <span>📝</span><span>Phòng thi</span>
+        </button>
+        <button data-tab="progress" onclick="navigate('progress')" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+          <span>📅</span><span>Tiến độ & Lịch</span>
+        </button>
+      </nav>
+
       <!-- Mobile / Tablet Nav -->
       <div id="mobileNav" class="hidden xl:hidden pb-3 pt-2 flex flex-nowrap gap-1.5 overflow-x-auto max-w-full border-t border-slate-200/70 scrollbar-thin">
         <button data-tab="bank" onclick="navigate('bank')" title="Ngân hàng đề" aria-label="Ngân hàng đề" class="nav-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[10px] font-semibold">📚 Đề</button>
         <button data-tab="audit" onclick="navigate('audit')" title="Kiểm định AI" aria-label="Kiểm định AI" class="nav-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[10px] font-semibold">🔍 Kiểm định</button>
         <button data-tab="exam" onclick="navigate('exam')" title="Phòng thi" aria-label="Phòng thi" class="nav-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[10px] font-semibold">📝 Thi</button>
         <button data-tab="progress" onclick="navigate('progress')" title="Tiến độ và lịch học" aria-label="Tiến độ và lịch học" class="nav-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[10px] font-semibold">📅 Tiến độ</button>
-        <button data-tab="result" onclick="navigate('result')" title="Kết quả" aria-label="Kết quả" class="nav-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[10px] font-semibold">📊 Kết quả</button>
         <button onclick="openExamBrowserModal();toggleMobileMenu()" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">🌐 Duyệt đề ngoài</button>
         <button onclick="openGithubSyncModal();toggleMobileMenu()" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">🐙 GitHub</button>
         <button onclick="openSubjectModal();toggleMobileMenu()" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-light text-brand border border-brand-border">＋ Môn học</button>
@@ -475,7 +471,6 @@
     <section id="tab-audit" class="tab-panel hidden space-y-5 fade-up"></section>
     <section id="tab-exam" class="tab-panel hidden space-y-5 fade-up"></section>
     <section id="tab-progress" class="tab-panel hidden space-y-5 fade-up"></section>
-    <section id="tab-result" class="tab-panel hidden space-y-5 fade-up"></section>
   </main>
 
   <!-- ==================== FIXED STATUS FOOTER BAR ==================== -->
@@ -1254,6 +1249,19 @@
       }
     ];
 
+    const AI_KEY_GUIDES = {
+      gemini: { label: 'Google AI Studio', url: 'https://aistudio.google.com/app/apikey' },
+      openrouter: { label: 'OpenRouter', url: 'https://openrouter.ai/settings/keys' },
+      groq: { label: 'Groq Console', url: 'https://console.groq.com/keys' },
+      openai: { label: 'OpenAI Platform', url: 'https://platform.openai.com/api-keys' },
+      anthropic: { label: 'Anthropic Console', url: 'https://console.anthropic.com/settings/keys' },
+      deepseek: { label: 'DeepSeek Platform', url: 'https://platform.deepseek.com/api_keys' },
+      mistral: { label: 'Mistral Console', url: 'https://console.mistral.ai/api-keys/' },
+      xai: { label: 'xAI Console', url: 'https://console.x.ai/' },
+      perplexity: { label: 'Perplexity API Guide', url: 'https://docs.perplexity.ai/guides/getting-started' },
+      custom: { label: 'Tải Ollama', url: 'https://ollama.com/download' }
+    };
+
     function defaultAiConfig() {
       const providers = {};
       AI_PROVIDERS.forEach(p => {
@@ -1297,6 +1305,7 @@
       aiConfig: defaultAiConfig(),
       history: [],
       lastResult: null,
+      showResultDetails: false,
       clearStudyDataConfirm: false,
       // Filter ngân hàng
       bankSource: 'personal', // personal | external
@@ -2219,7 +2228,7 @@
       check: 'audit', kiemdinh: 'audit',
       quiz: 'exam', test: 'exam', thi: 'exam',
       calendar: 'progress', lich: 'progress', history: 'progress', tiendo: 'progress',
-      ketqua: 'result', report: 'result'
+      result: 'progress', ketqua: 'progress', report: 'progress'
     };
 
     function toggleMobileMenu() {
@@ -2268,7 +2277,6 @@
         if (state.session && !state.session.submitted) renderActiveExam();
         else renderExamConfig();
       } else if (state.activeTab === 'progress') renderProgressTab();
-      else if (state.activeTab === 'result') renderResultTab();
     }
 
     // =========================================================
@@ -3508,6 +3516,7 @@
 
       state.history.unshift(resObj);
       state.lastResult = resObj;
+      state.showResultDetails = true;
       saveHistory();
       showToast(`Hoàn thành! Điểm của bạn: ${score10}/10`, score10 >= 8 ? 'success' : 'info');
       switchTab('progress');
@@ -3563,6 +3572,49 @@
         d.setDate(d.getDate() - 1);
       }
       return streak;
+    }
+
+    function renderProgressResultDetails(result) {
+      const wrongShortCount = (result.items || []).filter(item => item.status !== 'right' && item.source?.type === 'short_math').length;
+      return `
+        <section class="azota-card p-4 sm:p-5 space-y-4" aria-labelledby="progressResultDetailsTitle">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="progressResultDetailsTitle" class="text-base font-extrabold text-slate-900">📝 Chi tiết bài làm</h3>
+              <p class="text-xs text-slate-500">${escapeHtml(result.time)} · ${result.right}/${result.total} đúng · ${result.score10}/10</p>
+            </div>
+            <button type="button" onclick="state.showResultDetails=false;renderProgressTab()" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold">Ẩn chi tiết</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${result.externalSetId ? `
+              <button onclick="openRateSetModal('${escapeHtml(result.externalSetId)}')" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-bold">⭐ Đánh giá đề</button>
+              <button onclick="openReportErrorModal('${escapeHtml(result.externalSetId)}')" class="px-3 py-1.5 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs font-bold">🚩 Báo cáo lỗi</button>
+            ` : ''}
+            ${wrongShortCount > 0 ? `<button onclick="retryWrongShortAsAbcd()" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">🎲 Chuyển ${wrongShortCount} câu Toán sai → ABCD</button>` : ''}
+            ${result.wrong + result.empty > 0 && (result.items || []).length ? `<button onclick="retryWrongAll()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold">↺ Làm lại câu sai</button>` : ''}
+          </div>
+          ${(result.items || []).length ? `
+            <div class="space-y-3">
+              ${result.items.map((item, index) => {
+                const question = item.source || {};
+                const isRight = item.status === 'right';
+                return `
+                  <div class="azota-card p-4 sm:p-5 border-l-4 space-y-2" style="border-left-color:${isRight ? '#10b981' : item.status === 'empty' ? '#64748b' : '#ef4444'}">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5"><span class="font-mono text-xs font-bold">Câu ${index + 1}</span>${getTypeBadge({ type: item.displayType })}</div>
+                      <span class="text-xs font-bold ${isRight ? 'text-emerald-500' : 'text-red-500'}">${isRight ? '✓ Đúng' : item.status === 'empty' ? '− Bỏ trống' : '✕ Sai'} (${item.itemScore}đ)</span>
+                    </div>
+                    <div class="font-bold text-sm text-slate-900">${escapeHtml(question.question || '')}</div>
+                    <div class="text-xs text-slate-500">${escapeHtml(item.gradeReason || '')}</div>
+                    ${item.displayType === 'short_math' ? `<div class="text-xs">Bạn nhập: <strong>${escapeHtml(item.userText || '(trống)')}</strong> • Đáp số chuẩn: <strong class="text-emerald-500">${escapeHtml(question.verifiedAnswer ?? question.answerText ?? '')}</strong></div>` : ''}
+                    ${question.explanation ? `<div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200"><strong>Giải thích:</strong> ${escapeHtml(question.explanation)}</div>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `<div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-500 text-center">Bản ghi này không có chi tiết từng câu. Các bài làm mới sẽ hiển thị đáp án theo từng câu.</div>`}
+        </section>
+      `;
     }
 
     function renderProgressTab() {
@@ -3685,6 +3737,8 @@
           ` : `<p class="text-sm text-slate-500">Chưa có kết quả. Hoàn thành một đề để tự động lưu điểm vào biểu đồ và lịch sử tiến độ.</p>`}
         </section>
 
+        ${state.showResultDetails && state.lastResult ? renderProgressResultDetails(state.lastResult) : ''}
+
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
           <!-- Biểu đồ đường tiến bộ -->
           <div class="xl:col-span-7 azota-card p-5 space-y-4">
@@ -3763,6 +3817,7 @@
           </div>
         </div>
       `;
+      renderMathIn(el);
     }
 
     function shiftCalendar(delta) {
@@ -3796,6 +3851,7 @@
       state.externalSets = [];
       state.history = [];
       state.lastResult = null;
+      state.showResultDetails = false;
       state.session = null;
       state.pendingDeleteQId = null;
       state.pendingDeleteExtId = null;
@@ -3808,7 +3864,10 @@
     }
     function deleteHistoryRow(id) {
       state.history = state.history.filter(h => h.id !== id);
-      if (state.lastResult?.id === id) state.lastResult = null;
+      if (state.lastResult?.id === id) {
+        state.lastResult = state.history[0] || null;
+        state.showResultDetails = false;
+      }
       saveHistory();
       renderProgressTab();
     }
@@ -3816,81 +3875,12 @@
       const h = state.history.find(x => x.id === id);
       if (!h) return;
       state.lastResult = h;
-      switchTab('result');
+      state.showResultDetails = true;
+      switchTab('progress');
     }
 
     // =========================================================
-    // 12. TAB 5: KẾT QUẢ CHI TIẾT
-    // =========================================================
-    function renderResultTab() {
-      const el = document.getElementById('tab-result');
-      const r = state.lastResult;
-      if (!el) return;
-      if (!r) {
-        el.innerHTML = `<div class="azota-card p-10 text-center space-y-3"><div class="text-4xl">📊</div><div class="text-sm font-bold text-slate-600">Chưa có kết quả bài làm gần đây.</div><button onclick="switchTab('exam')" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">Vào phòng thi ngay</button></div>`;
-        return;
-      }
-      const wrongShortCount = (r.items || []).filter(it => it.status !== 'right' && it.source?.type === 'short_math').length;
-      const pct = Math.max(0, Math.min(100, r.score10 * 10));
-
-      el.innerHTML = `
-        <div class="azota-card p-6 sm:p-8 flex flex-wrap items-center justify-between gap-6">
-          <div class="flex items-center gap-5">
-            <div class="w-24 h-24 rounded-full flex items-center justify-center relative shrink-0" style="background:conic-gradient(var(--accent) ${pct}%, rgba(148,163,184,0.2) 0)">
-              <div class="w-[78px] h-[78px] rounded-full bg-white flex flex-col items-center justify-center leading-none">
-                <span class="text-2xl font-extrabold font-mono text-slate-900">${r.score10}</span>
-                <span class="text-[10px] text-slate-500 mt-1">/ 10</span>
-              </div>
-            </div>
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-1">
-                ${getSubjectBadge(r.subject)}
-                ${r.externalSetTitle ? `<span class="px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-700 border border-cyan-200 text-[10px] font-bold">🌐 ${escapeHtml(r.externalSetTitle)}</span>` : ''}
-                <span class="text-xs text-slate-500">${escapeHtml(r.time)}</span>
-              </div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kết quả chi tiết</h2>
-              <div class="flex flex-wrap gap-2 mt-2 text-xs font-bold">
-                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ${r.right} đúng</span>
-                <span class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 border border-red-200">✕ ${r.wrong} sai</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">− ${r.empty} trống</span>
-              </div>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            ${r.externalSetId ? `
-              <button onclick="openRateSetModal('${escapeHtml(r.externalSetId)}')" class="px-4 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs font-bold">⭐ Đánh giá đề</button>
-              <button onclick="openReportErrorModal('${escapeHtml(r.externalSetId)}')" class="px-4 py-2 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs font-bold">🚩 Báo cáo lỗi</button>
-            ` : ''}
-            <button onclick="switchTab('progress')" class="px-4 py-2 rounded-xl border border-brand-border bg-brand-light text-brand text-xs font-bold">📅 Xem lịch & biểu đồ</button>
-            ${wrongShortCount > 0 ? `<button onclick="retryWrongShortAsAbcd()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">🎲 Chuyển ${wrongShortCount} câu Toán sai → ABCD</button>` : ''}
-            ${r.wrong + r.empty > 0 && (r.items || []).length ? `<button onclick="retryWrongAll()" class="px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold">↺ Làm lại câu sai</button>` : ''}
-          </div>
-        </div>
-
-        ${(r.items || []).length ? `
-          <div class="space-y-3">
-            ${r.items.map((it, idx) => {
-              const q = it.source;
-              const isOk = it.status === 'right';
-              return `
-                <div class="azota-card p-4 sm:p-5 border-l-4 space-y-2" style="border-left-color:${isOk ? '#10b981' : it.status === 'empty' ? '#64748b' : '#ef4444'}">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5"><span class="font-mono text-xs font-bold">Câu ${idx + 1}</span>${getTypeBadge({ type: it.displayType })}</div>
-                    <span class="text-xs font-bold ${isOk ? 'text-emerald-500' : 'text-red-500'}">${isOk ? '✓ Đúng' : it.status === 'empty' ? '− Bỏ trống' : '✕ Sai'} (${it.itemScore}đ)</span>
-                  </div>
-                  <div class="font-bold text-sm text-slate-900">${escapeHtml(q.question)}</div>
-                  <div class="text-xs text-slate-500">${escapeHtml(it.gradeReason || '')}</div>
-                  ${it.displayType === 'short_math' ? `<div class="text-xs">Bạn nhập: <strong>${escapeHtml(it.userText || '(trống)')}</strong> • Đáp số chuẩn: <strong class="text-emerald-500">${escapeHtml(q.verifiedAnswer ?? q.answerText)}</strong></div>` : ''}
-                  ${q.explanation ? `<div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
-        ` : `<div class="azota-card p-6 text-xs text-slate-500 text-center">Bản ghi này không có chi tiết từng câu. Các bài làm mới sẽ hiển thị đáp án theo từng câu.</div>`}
-      `;
-      renderMathIn(el);
-    }
-
+    // Retry actions for results shown in the Progress tab.
     function retryWrongAll() {
       const list = (state.lastResult?.items || []).filter(it => it.status !== 'right').map(it => it.source);
       if (!list.length) return;
@@ -4284,6 +4274,7 @@
       const p = AI_PROVIDERS.find(x => x.id === selId) || AI_PROVIDERS[0];
       const cfg = state.aiConfig.providers[p.id] || { apiKey: '', model: p.defaultModel, baseUrl: p.baseUrl, grounding: false };
       const isAct = state.aiConfig.activeProvider === p.id;
+      const keyGuide = AI_KEY_GUIDES[p.id] || AI_KEY_GUIDES.custom;
 
       box.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
@@ -4314,15 +4305,22 @@
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">API Key</label>
                 <div class="flex gap-2">
-                  <input id="aiApiKeyInp" type="password" value="${escapeHtml(cfg.apiKey || '')}" placeholder="Dán API Key vào đây..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+                  <input id="aiApiKeyInp" name="studylab-api-key-${p.id}" type="password" value="${escapeHtml(cfg.apiKey || '')}" placeholder="Dán API Key vào đây..." autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
                   <button onclick="const i=document.getElementById('aiApiKeyInp');i.type=i.type==='password'?'text':'password'" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">👁</button>
                 </div>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50 p-3">
+                <div>
+                  <div class="text-xs font-bold text-blue-900">Chưa có API key?</div>
+                  <div class="text-[11px] text-blue-800">Mở trang chính thức để tạo hoặc xem hướng dẫn. Không chia sẻ key với người khác.</div>
+                </div>
+                <a href="${keyGuide.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-white px-3 py-2 text-xs font-bold text-blue-800 border border-blue-200 hover:border-blue-400">Lấy API nhanh: ${escapeHtml(keyGuide.label)} ↗</a>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                 <div class="sm:col-span-7">
                   <label class="block text-xs font-bold text-slate-700 mb-1">Model</label>
-                  <input id="aiModelInp" list="aiModelPresets" type="text" value="${escapeHtml(cfg.model || p.defaultModel)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+                  <input id="aiModelInp" list="aiModelPresets" type="text" value="${escapeHtml(cfg.model || p.defaultModel)}" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
                   <datalist id="aiModelPresets">${(p.models || []).map(m => `<option value="${escapeHtml(m)}"></option>`).join('')}</datalist>
                 </div>
                 <div class="sm:col-span-5 flex items-end">
@@ -4332,7 +4330,7 @@
 
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Base URL (tùy chọn CORS Proxy / Ollama)</label>
-                <input id="aiBaseUrlInp" type="text" value="${escapeHtml(cfg.baseUrl || p.baseUrl)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+                <input id="aiBaseUrlInp" type="text" value="${escapeHtml(cfg.baseUrl || p.baseUrl)}" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
               </div>
 
               ${p.id === 'gemini' ? `
@@ -4948,54 +4946,102 @@
     function closeGithubSyncModal() { document.getElementById('githubSyncModal').classList.add('hidden'); }
     function renderGithubSyncModal() {
       const c = state.ghConfig;
+      const repoValue = c.owner && c.repo ? `${c.owner}/${c.repo}` : '';
+      const repoUrl = c.owner && c.repo ? `https://github.com/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}` : '';
       document.getElementById('githubSyncBody').innerHTML = `
-        <div class="p-4 rounded-2xl bg-brand-light border border-brand-border text-xs text-brand space-y-1">
-          <div class="font-extrabold">Đồng bộ ngân hàng đề miễn phí qua GitHub:</div>
-          <div>1. Quản trị viên nhập Owner/Repo + PAT rồi bấm <strong>Đẩy ngân hàng đề lên GitHub</strong>.</div>
-          <div>2. Mọi người mở web sẽ <strong>tự động tải đề mà không cần Token</strong>!</div>
+        <div class="p-4 rounded-2xl bg-brand-light border border-brand-border text-xs text-brand space-y-1.5">
+          <div class="font-extrabold">Đồng bộ đề qua một repository GitHub</div>
+          <p>Đề công khai có thể tải mà không cần token. Chỉ cần token nếu muốn đẩy thay đổi lên GitHub.</p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div class="sm:col-span-4"><label class="block text-xs font-bold text-slate-700 mb-1">Owner</label><input id="ghOwner" type="text" value="${escapeHtml(c.owner)}" placeholder="nguyenvana" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" /></div>
-          <div class="sm:col-span-5"><label class="block text-xs font-bold text-slate-700 mb-1">Repo</label><input id="ghRepo" type="text" value="${escapeHtml(c.repo)}" placeholder="azota-check" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" /></div>
-          <div class="sm:col-span-3"><label class="block text-xs font-bold text-slate-700 mb-1">Branch</label><input id="ghBranch" type="text" value="${escapeHtml(c.branch || 'main')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" /></div>
-          <div class="sm:col-span-6"><label class="block text-xs font-bold text-slate-700 mb-1">Đường dẫn ngân hàng đề</label><input id="ghBankPath" type="text" value="${escapeHtml(c.bankPath || 'data/studylab-bank.json')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" /></div>
-          <div class="sm:col-span-6"><label class="block text-xs font-bold text-slate-700 mb-1">Đường dẫn kho đề cộng đồng</label><input id="ghCatalogPath" type="text" value="${escapeHtml(c.catalogPath || 'data/community-catalog.json')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" /></div>
+        <div class="space-y-3">
+          <label class="block text-xs font-bold text-slate-700">Repository GitHub
+            <input id="ghRepository" type="text" value="${escapeHtml(repoValue)}" oninput="updateGhRepositoryLink()" placeholder="owner/repository hoặc https://github.com/owner/repository" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" />
+          </label>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold"><input type="checkbox" id="ghAutoPull" ${c.autoPull ? 'checked' : ''} /> Tự tải đề khi mở web</label>
+            <a id="ghRepositoryLink" href="${escapeHtml(repoUrl || 'https://github.com')}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand hover:underline ${repoUrl ? '' : 'hidden'}">Mở repository ↗</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button onclick="saveGhForm(true)" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold">💾 Lưu kết nối</button>
+            <button onclick="pullBankFromGitHub(false)" class="px-3 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">⬇ Tải đề</button>
+            <button onclick="pushStudyDataToGitHub()" class="btn-primary px-3 py-2.5 rounded-xl text-xs font-bold">⬆ Đẩy dữ liệu</button>
+          </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">GitHub PAT (chỉ cần khi đẩy file — lưu cục bộ trên trình duyệt)</label>
-          <input id="ghPat" type="password" value="${escapeHtml(c.pat || '')}" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <label class="inline-flex items-center gap-2 font-semibold"><input type="checkbox" id="ghAutoPull" ${c.autoPull ? 'checked' : ''} /> Tự tải đề khi mở web</label>
-          <select id="ghSyncMode" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs">
-            <option value="merge" ${c.syncMode === 'merge' ? 'selected' : ''}>Gộp thêm vào kho máy</option>
-            <option value="replace" ${c.syncMode === 'replace' ? 'selected' : ''}>Thay thế theo GitHub</option>
-          </select>
-        </div>
+        <details class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <summary class="cursor-pointer text-xs font-bold text-slate-700">Thiết lập nâng cao</summary>
+          <div class="mt-3 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <label class="text-[11px] font-bold text-slate-600">Branch
+                <input id="ghBranch" type="text" value="${escapeHtml(c.branch || 'main')}" autocomplete="off" class="mt-1 w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
+              </label>
+              <label class="sm:col-span-1 text-[11px] font-bold text-slate-600">Tệp ngân hàng
+                <input id="ghBankPath" type="text" value="${escapeHtml(c.bankPath || 'data/studylab-bank.json')}" autocomplete="off" class="mt-1 w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
+              </label>
+              <label class="sm:col-span-1 text-[11px] font-bold text-slate-600">Tệp kho cộng đồng
+                <input id="ghCatalogPath" type="text" value="${escapeHtml(c.catalogPath || 'data/community-catalog.json')}" autocomplete="off" class="mt-1 w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
+              </label>
+            </div>
+            <label class="block text-[11px] font-bold text-slate-600">GitHub token <span class="font-normal">(chỉ cần khi đẩy; lưu trên thiết bị)</span>
+              <input id="ghPat" type="password" value="${escapeHtml(c.pat || '')}" placeholder="github_pat_..." autocomplete="new-password" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono" />
+            </label>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <select id="ghSyncMode" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+                <option value="merge" ${c.syncMode === 'merge' ? 'selected' : ''}>Gộp với dữ liệu trên máy</option>
+                <option value="replace" ${c.syncMode === 'replace' ? 'selected' : ''}>Thay thế bằng dữ liệu GitHub</option>
+              </select>
+              <div class="flex gap-2">
+                <button onclick="downloadJsonFile('studylab-bank.json', buildBankSyncPayload())" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold">Tải bank JSON</button>
+                <button onclick="downloadJsonFile('community-catalog.json', buildCatalogSyncPayload())" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] font-bold">Tải catalog JSON</button>
+              </div>
+            </div>
+          </div>
+        </details>
         <div id="ghSyncLog" class="${c.lastSyncMsg ? '' : 'hidden'} text-xs p-3 rounded-xl border bg-slate-50 border-slate-200">${escapeHtml(c.lastSyncMsg || '')}</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button onclick="saveGhForm(true)" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-bold">💾 Lưu cấu hình</button>
-          <button onclick="pullBankFromGitHub(false)" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">⬇ Tải từ GitHub</button>
-          <button onclick="pushBankToGitHub()" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold">⬆ Đẩy ngân hàng đề</button>
-          <button onclick="pushCatalogToGitHub()" class="px-4 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-bold">⬆ Đẩy kho đề ngoài</button>
-        </div>
-        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-200 text-xs">
-          <button onclick="downloadJsonFile('studylab-bank.json', buildBankSyncPayload())" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-bold">⬇ studylab-bank.json</button>
-          <button onclick="downloadJsonFile('community-catalog.json', buildCatalogSyncPayload())" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-bold">⬇ community-catalog.json</button>
-        </div>
       `;
     }
+    function parseGhRepository(value) {
+      const normalized = String(value || '').trim()
+        .replace(/^https?:\/\/(?:www\.)?github\.com\//i, '')
+        .replace(/\.git$/i, '')
+        .replace(/\/+$/, '');
+      const parts = normalized.split('/').filter(Boolean);
+      if (parts.length !== 2 || !/^[a-z0-9][a-z0-9-]*$/i.test(parts[0]) || !/^[a-z0-9_.-]+$/i.test(parts[1])) return null;
+      return { owner: parts[0], repo: parts[1] };
+    }
+    function updateGhRepositoryLink() {
+      const link = document.getElementById('ghRepositoryLink');
+      if (!link) return;
+      const repository = parseGhRepository(document.getElementById('ghRepository')?.value);
+      link.classList.toggle('hidden', !repository);
+      if (repository) {
+        link.href = `https://github.com/${encodeURIComponent(repository.owner)}/${encodeURIComponent(repository.repo)}`;
+      }
+    }
     function saveGhForm(notify = false) {
-      state.ghConfig.owner = document.getElementById('ghOwner')?.value.trim() || state.ghConfig.owner;
-      state.ghConfig.repo = document.getElementById('ghRepo')?.value.trim() || state.ghConfig.repo;
-      state.ghConfig.branch = document.getElementById('ghBranch')?.value.trim() || 'main';
-      state.ghConfig.bankPath = (document.getElementById('ghBankPath')?.value.trim() || 'data/studylab-bank.json').replace(/^\/+/, '');
-      state.ghConfig.catalogPath = (document.getElementById('ghCatalogPath')?.value.trim() || 'data/community-catalog.json').replace(/^\/+/, '');
-      state.ghConfig.pat = document.getElementById('ghPat')?.value.trim() || '';
+      const repositoryInput = document.getElementById('ghRepository');
+      if (repositoryInput) {
+        const value = repositoryInput.value.trim();
+        const repository = parseGhRepository(value);
+        if (value && !repository) {
+          showToast('Nhập repository dạng owner/repository hoặc dán URL GitHub hợp lệ.', 'warning');
+          return false;
+        }
+        state.ghConfig.owner = repository?.owner || '';
+        state.ghConfig.repo = repository?.repo || '';
+      }
+      const branch = document.getElementById('ghBranch');
+      if (branch) state.ghConfig.branch = branch.value.trim() || 'main';
+      const bankPath = document.getElementById('ghBankPath');
+      if (bankPath) state.ghConfig.bankPath = (bankPath.value.trim() || 'data/studylab-bank.json').replace(/^\/+/, '');
+      const catalogPath = document.getElementById('ghCatalogPath');
+      if (catalogPath) state.ghConfig.catalogPath = (catalogPath.value.trim() || 'data/community-catalog.json').replace(/^\/+/, '');
+      const pat = document.getElementById('ghPat');
+      if (pat) state.ghConfig.pat = pat.value.trim();
       const ap = document.getElementById('ghAutoPull'); if (ap) state.ghConfig.autoPull = ap.checked;
       const sm = document.getElementById('ghSyncMode'); if (sm) state.ghConfig.syncMode = sm.value;
       saveGhConfig();
       if (notify) { showToast('Đã lưu cấu hình GitHub.', 'success'); renderGithubSyncModal(); }
+      return true;
     }
     function setGhLog(msg, ok = true) {
       state.ghConfig.lastSyncMsg = msg;
@@ -5019,7 +5065,7 @@
       return null;
     }
     async function pullBankFromGitHub(silent = false) {
-      if (!silent) saveGhForm(false);
+      if (!silent && !saveGhForm(false)) return;
       const c = state.ghConfig;
       const urls = [];
       if (c.owner && c.repo) urls.push(`https://raw.githubusercontent.com/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/${encodeURIComponent(c.branch || 'main')}/${c.bankPath}`);
@@ -5051,9 +5097,39 @@
       if (location.protocol.startsWith('http')) urls.push(`./${c.catalogPath}`);
       const found = await fetchJsonCandidate(urls);
       if (found && Array.isArray(found.data?.sets)) {
-        state.communityCatalog = mergeCommunityCatalog(state.communityCatalog, found.data.sets.map(s => ({ ...s, source: 'github' })));
+        const sets = [];
+        const skipped = [];
+        for (const catalogSet of found.data.sets) {
+          let fullSet = catalogSet;
+          if (!Array.isArray(catalogSet.questions) && catalogSet.file) {
+            const filePath = String(catalogSet.file).replace(/^\/+/, '');
+            if (!filePath.startsWith('data/exams/') || filePath.split('/').includes('..')) {
+              skipped.push(catalogSet.title || filePath);
+              continue;
+            }
+            const fileUrls = [];
+            if (c.owner && c.repo) {
+              const encodedPath = filePath.split('/').map(encodeURIComponent).join('/');
+              fileUrls.push(`https://raw.githubusercontent.com/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/${encodeURIComponent(c.branch || 'main')}/${encodedPath}`);
+            }
+            if (location.protocol.startsWith('http')) {
+              fileUrls.push(`./${filePath.split('/').map(encodeURIComponent).join('/')}`);
+            }
+            const file = await fetchJsonCandidate(fileUrls);
+            if (!file || !Array.isArray(file.data?.questions)) {
+              skipped.push(catalogSet.title || filePath);
+              continue;
+            }
+            fullSet = { ...file.data, ...catalogSet, questions: file.data.questions };
+          }
+          sets.push({ ...fullSet, source: 'github' });
+        }
+        state.communityCatalog = mergeCommunityCatalog(state.communityCatalog, sets);
         saveCommunityCache();
-        if (notify) showToast(`Đã tải ${found.data.sets.length} bộ đề từ GitHub!`, 'success');
+        if (notify) {
+          const suffix = skipped.length ? ` Bỏ qua ${skipped.length} đề không tải được tệp câu hỏi.` : '';
+          showToast(`Đã tải ${sets.length} bộ đề từ GitHub.${suffix}`, skipped.length ? 'warning' : 'success');
+        }
         if (!document.getElementById('examBrowserModal')?.classList.contains('hidden')) renderExamBrowserGrid();
         return true;
       }
@@ -5078,14 +5154,26 @@
       return await res.json();
     }
     async function pushBankToGitHub() {
-      saveGhForm(false);
+      if (!saveGhForm(false)) return;
       try { await putFileToGitHub(state.ghConfig.bankPath, buildBankSyncPayload(), `Sync bank (${state.bank.length} Q)`); setGhLog('✓ Đã đẩy ngân hàng đề lên GitHub!', true); showToast('Đã đẩy ngân hàng đề!', 'success'); }
       catch (e) { setGhLog(`✕ ${e.message}`, false); showToast(e.message, 'error'); }
     }
     async function pushCatalogToGitHub() {
-      saveGhForm(false);
+      if (!saveGhForm(false)) return;
       try { await putFileToGitHub(state.ghConfig.catalogPath, buildCatalogSyncPayload(), `Update community catalog`); setGhLog('✓ Đã đẩy kho đề cộng đồng!', true); showToast('Đã cập nhật kho đề!', 'success'); }
       catch (e) { setGhLog(`✕ ${e.message}`, false); showToast(e.message, 'error'); }
+    }
+    async function pushStudyDataToGitHub() {
+      if (!saveGhForm(false)) return;
+      try {
+        await putFileToGitHub(state.ghConfig.bankPath, buildBankSyncPayload(), `Sync bank (${state.bank.length} Q)`);
+        await putFileToGitHub(state.ghConfig.catalogPath, buildCatalogSyncPayload(), 'Update community catalog');
+        setGhLog('✓ Đã đẩy ngân hàng đề và kho cộng đồng lên GitHub!', true);
+        showToast('Đã đồng bộ dữ liệu lên GitHub.', 'success');
+      } catch (error) {
+        setGhLog(`✕ ${error.message}`, false);
+        showToast(error.message, 'error');
+      }
     }
 
     let pubDraftDiff = { difficulty: 'Trung bình', difficultyScore: 3.0, difficultyBy: 'AI Azota', difficultyReason: 'Bạn có thể bấm AI đánh giá trước khi đăng.' };
@@ -5251,7 +5339,7 @@
 
       await hydrateFromIndexedDB();
       if (!isSetupDone()) openSetupModal(true);
-      if (state.ghConfig.autoPull && ((state.ghConfig.owner && state.ghConfig.repo) || location.hostname.endsWith('.github.io'))) {
+      if (state.ghConfig.autoPull && ((state.ghConfig.owner && state.ghConfig.repo) || location.hostname.endsWith('.github.io') || ['localhost', '127.0.0.1'].includes(location.hostname))) {
         await pullBankFromGitHub(true);
       }
     }

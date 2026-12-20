@@ -1,0 +1,80 @@
+{
+  "id": "TEST-ANH-01",
+  "title": "Bộ đề test Tiếng Anh: Ngữ pháp và từ vựng",
+  "subject": "tieng-anh",
+  "subjectMeta": {
+    "name": "Tiếng Anh",
+    "icon": "🔤",
+    "color": "#10b981"
+  },
+  "grade": "Lớp 10–12",
+  "author": "StudyLab AI",
+  "version": "1.0",
+  "description": "5 câu trắc nghiệm về thì, mạo từ, so sánh và từ vựng. Đây là bộ đề dùng để thử nghiệm ứng dụng, không phải đề thi chính thức.",
+  "difficulty": "Dễ",
+  "difficultyScore": 1,
+  "difficultyBy": "StudyLab AI",
+  "difficultyReason": "Các câu hỏi kiểm tra kiến thức ngữ pháp và từ vựng phổ thông.",
+  "questions": [
+    {
+      "id": "TEST-ANH-01-Q1",
+      "subject": "tieng-anh",
+      "chapter": "Present perfect",
+      "type": "abcd",
+      "question": "She ___ in Hanoi since 2020.",
+      "options": ["lives", "has lived", "lived", "is living"],
+      "answerIndex": 1,
+      "verifiedAnswer": 1,
+      "explanation": "Dùng thì hiện tại hoàn thành với “since” để diễn tả hành động bắt đầu trong quá khứ và vẫn tiếp diễn.",
+      "auditStatus": "ok"
+    },
+    {
+      "id": "TEST-ANH-01-Q2",
+      "subject": "tieng-anh",
+      "chapter": "Articles",
+      "type": "abcd",
+      "question": "He is ___ honest person.",
+      "options": ["a", "an", "the", "không cần mạo từ"],
+      "answerIndex": 1,
+      "verifiedAnswer": 1,
+      "explanation": "Dùng “an” trước âm nguyên âm. “Honest” có chữ h câm nên bắt đầu bằng âm nguyên âm /ɒ/.",
+      "auditStatus": "ok"
+    },
+    {
+      "id": "TEST-ANH-01-Q3",
+      "subject": "tieng-anh",
+      "chapter": "Past simple",
+      "type": "abcd",
+      "question": "They ___ football yesterday.",
+      "options": ["play", "plays", "played", "playing"],
+      "answerIndex": 2,
+      "verifiedAnswer": 2,
+      "explanation": "“Yesterday” chỉ thời điểm trong quá khứ; động từ “play” ở quá khứ đơn là “played”.",
+      "auditStatus": "ok"
+    },
+    {
+      "id": "TEST-ANH-01-Q4",
+      "subject": "tieng-anh",
+      "chapter": "Comparatives",
+      "type": "abcd",
+      "question": "This bag is ___ than that one.",
+      "options": ["heavy", "heavier", "heaviest", "more heavier"],
+      "answerIndex": 1,
+      "verifiedAnswer": 1,
+      "explanation": "Tính từ một âm tiết kết thúc bằng phụ âm + y đổi y thành i rồi thêm -er: heavy → heavier.",
+      "auditStatus": "ok"
+    },
+    {
+      "id": "TEST-ANH-01-Q5",
+      "subject": "tieng-anh",
+      "chapter": "Vocabulary",
+      "type": "abcd",
+      "question": "What does “borrow” mean?",
+      "options": ["To give something to someone temporarily", "To take something temporarily and return it later", "To buy something", "To throw something away"],
+      "answerIndex": 1,
+      "verifiedAnswer": 1,
+      "explanation": "“Borrow” nghĩa là mượn thứ gì đó trong một khoảng thời gian và sau đó trả lại.",
+      "auditStatus": "ok"
+    }
+  ]
+}

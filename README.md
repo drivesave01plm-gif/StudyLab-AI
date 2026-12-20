@@ -26,7 +26,7 @@ Mở [http://127.0.0.1:8765](http://127.0.0.1:8765). Mật khẩu không đượ
 
 ## Thư mục đề thi
 
-`data/exams/` được chia theo môn để lưu các tệp đề JSON. Xem [data/exams/README.md](data/exams/README.md) để biết cách sắp xếp. Các tệp trong thư mục này không được tự động quét bởi GitHub Pages; dùng chức năng nhập đề trong ứng dụng hoặc cấu hình kho GitHub hiện có. Đồng bộ GitHub mặc định dùng `data/studylab-bank.json` và `data/community-catalog.json`.
+`data/exams/` được chia theo môn để lưu các tệp đề JSON. Ba bộ đề mẫu môn Toán, Vật lý và Tiếng Anh được khai báo trong `data/community-catalog.json`; mỗi mục trỏ tới tệp câu hỏi riêng trong thư mục môn tương ứng. Ứng dụng tải các đề này khi đồng bộ kho cộng đồng. Xem [data/exams/README.md](data/exams/README.md) để biết cách thêm đề.
 
 ## Kiểm thử
 

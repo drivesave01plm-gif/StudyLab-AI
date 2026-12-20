@@ -1,0 +1,80 @@
+{
+  "id": "TEST-VATLY-01",
+  "title": "Bộ đề test Vật lý: Cơ học và điện học",
+  "subject": "vat-ly",
+  "subjectMeta": {
+    "name": "Vật lý",
+    "icon": "⚡",
+    "color": "#f97316"
+  },
+  "grade": "Lớp 10–12",
+  "author": "StudyLab AI",
+  "version": "1.0",
+  "description": "5 câu trắc nghiệm về chuyển động, lực, điện trở và năng lượng. Đây là bộ đề dùng để thử nghiệm ứng dụng, không phải đề thi chính thức.",
+  "difficulty": "Dễ",
+  "difficultyScore": 1,
+  "difficultyBy": "StudyLab AI",
+  "difficultyReason": "Các câu hỏi áp dụng trực tiếp công thức vật lý cơ bản.",
+  "questions": [
+    {
+      "id": "TEST-VATLY-01-Q1",
+      "subject": "vat-ly",
+      "chapter": "Tốc độ",
+      "type": "abcd",
+      "question": "Một xe đi được 120 km trong 2 giờ. Tốc độ trung bình của xe là bao nhiêu?",
+      "options": ["40 km/h", "50 km/h", "60 km/h", "80 km/h"],
+      "answerIndex": 2,
+      "verifiedAnswer": 2,
+      "explanation": "Tốc độ trung bình bằng quãng đường chia thời gian: 120 ÷ 2 = 60 km/h.",
+      "auditStatus": "ok"
+    },
+    {
+      "id": "TEST-VATLY-01-Q2",
+      "subject": "vat-ly",
+      "chapter": "Định luật II Newton",
+      "type": "abcd",
+      "question": "Vật có khối lượng 2 kg chịu gia tốc 3 m/s². Hợp lực tác dụng lên vật bằng bao nhiêu?",
+      "options": ["1,5 N", "5 N", "6 N", "9 N"],
+      "answerIndex": 2,
+      "verifiedAnswer": 2,
+      "explanation": "Theo định luật II Newton, F = ma = 2 × 3 = 6 N.",
+      "auditStatus": "ok"
+    },
+    {
+      "id": "TEST-VATLY-01-Q3",
+      "subject": "vat-ly",
+      "chapter": "Mạch điện nối tiếp",
+      "type": "abcd",
+      "question": "Hai điện trở 2 Ω và 3 Ω mắc nối tiếp. Điện trở tương đương là bao nhiêu?",
+      "options": ["1 Ω", "2,5 Ω", "5 Ω", "6 Ω"],
+      "answerIndex": 2,
+      "verifiedAnswer": 2,
+      "explanation": "Điện trở tương đương của mạch nối tiếp bằng tổng các điện trở: 2 + 3 = 5 Ω.",
+      "auditStatus": "ok"
+    },
+    {
+      "id": "TEST-VATLY-01-Q4",
+      "subject": "vat-ly",
+      "chapter": "Thế năng trọng trường",
+      "type": "abcd",
+      "question": "Vật khối lượng 2 kg ở độ cao 3 m. Lấy g = 10 m/s². Thế năng trọng trường của vật là bao nhiêu?",
+      "options": ["15 J", "30 J", "60 J", "90 J"],
+      "answerIndex": 2,
+      "verifiedAnswer": 2,
+      "explanation": "Thế năng trọng trường W = mgh = 2 × 10 × 3 = 60 J.",
+      "auditStatus": "ok"
+    },
+    {
+      "id": "TEST-VATLY-01-Q5",
+      "subject": "vat-ly",
+      "chapter": "Tần số",
+      "type": "abcd",
+      "question": "Một dao động có chu kỳ 0,25 s. Tần số của dao động là bao nhiêu?",
+      "options": ["0,25 Hz", "2 Hz", "4 Hz", "25 Hz"],
+      "answerIndex": 2,
+      "verifiedAnswer": 2,
+      "explanation": "Tần số f = 1/T = 1/0,25 = 4 Hz.",
+      "auditStatus": "ok"
+    }
+  ]
+}

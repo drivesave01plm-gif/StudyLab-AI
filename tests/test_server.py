@@ -48,6 +48,18 @@ class EncryptedAccountAPITests(unittest.TestCase):
         except urllib.error.HTTPError as error:
             return error.code, json.loads(error.read().decode("utf-8"))
 
+    def test_sync_catalog_and_exam_files_are_served(self):
+        for path in (
+            "/data/community-catalog.json",
+            "/data/exams/toan/test-toan-01.json",
+            "/data/exams/vat-ly/test-vat-ly-01.json",
+            "/data/exams/tieng-anh/test-tieng-anh-01.json",
+        ):
+            with self.opener.open(self.base_url + path) as response:
+                data = json.loads(response.read().decode("utf-8"))
+                self.assertEqual(response.status, 200)
+                self.assertTrue(data)
+
     def test_registration_encrypts_vault_and_login_uses_password_hash(self):
         status, result = self.request_json("/api/register", {
             "username": "student01",

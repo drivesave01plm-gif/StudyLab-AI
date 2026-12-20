@@ -218,6 +218,11 @@ class StudyLabHandler(BaseHTTPRequestHandler):
             target = APP_ROOT / "index.html"
         elif request_path == "/index.html":
             target = APP_ROOT / "index.html"
+        elif request_path in ("/data/studylab-bank.json", "/data/community-catalog.json"):
+            target = (APP_ROOT / request_path.lstrip("/")).resolve()
+            if APP_ROOT not in target.parents:
+                self._error(404, "Không tìm thấy tệp.")
+                return
         elif request_path.startswith("/data/exams/"):
             relative = unquote(request_path[len("/data/exams/"):])
             target = (APP_ROOT / "data" / "exams" / relative).resolve()
