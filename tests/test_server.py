@@ -53,6 +53,7 @@ class EncryptedAccountAPITests(unittest.TestCase):
             catalog = json.loads(response.read().decode("utf-8"))
             self.assertEqual(response.status, 200)
             self.assertEqual(catalog["sets"], [])
+            self.assertEqual(catalog["reports"], [])
 
         for path in (
             "/data/exams/toan/test-toan-01.json",
