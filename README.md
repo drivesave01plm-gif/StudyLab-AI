@@ -13,7 +13,7 @@ GitHub Pages chỉ phục vụ tệp tĩnh. Tài khoản ở chế độ này đ
 
 ## Nhập đề bằng AI và chia sẻ lên GitHub
 
-Trong ứng dụng, có thể tải PDF, Word `.docx`, TXT, CSV hoặc JSON. PDF và DOCX được trích văn bản ngay trên trình duyệt; nội dung sẽ được gửi tới nhà cung cấp AI đang chọn để phân tích. Tài liệu PDF dạng ảnh cần OCR trước, và Word `.doc` cũ cần lưu lại thành `.docx`. Bấm **AI phân tích & nhập câu hỏi** để trích câu hỏi trắc nghiệm, đáp án và lời giải. Câu mới sẽ được AI chấm độ khó; câu cũ chưa chấm có thể quét bằng nút **AI chấm độ khó** trong Ngân hàng đề. Các thao tác AI cần API key và có thể tiêu tốn hạn mức của nhà cung cấp.
+Trong ứng dụng, có thể tải PDF, Word `.docx`, TXT, CSV hoặc JSON (tối đa 100 MB mỗi tệp). PDF và DOCX được trích văn bản ngay trên trình duyệt; nội dung sẽ được gửi tới nhà cung cấp AI đang chọn để phân tích. Tài liệu PDF dạng ảnh cần OCR trước, và Word `.doc` cũ cần lưu lại thành `.docx`. Bấm **AI phân tích & nhập câu hỏi** để trích câu hỏi trắc nghiệm, đáp án và lời giải. Câu mới sẽ được AI chấm độ khó; câu cũ chưa chấm có thể quét bằng nút **AI chấm độ khó** trong Ngân hàng đề. Các thao tác AI cần API key và có thể tiêu tốn hạn mức của nhà cung cấp.
 
 Ở **Đăng đề lên kho**, nút chọn tệp nhận JSON/PDF/DOCX/TXT/CSV và đưa câu hỏi vào bộ đề trước khi xuất bản. Đăng trực tiếp cần GitHub token có quyền **Contents: Read & Write** cho repository và branch đã cấu hình. Các đề đưa lên repository là công khai; không tải lên tài liệu có thông tin riêng tư.
 
