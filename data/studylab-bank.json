@@ -1,6 +1,37 @@
 {
   "schema": "studylab-bank-v3",
-  "author": "StudyLab AI",
-  "subjects": [],
-  "questions": []
+  "updatedAt": "2026-12-20T20:10:18.092Z",
+  "author": "BlackSword",
+  "subjects": [
+    {
+      "id": "toan",
+      "name": "Toán học",
+      "icon": "📐",
+      "color": "#6366f1",
+      "builtIn": true
+    },
+    {
+      "id": "cntt",
+      "name": "CNTT & CĐS",
+      "icon": "💻",
+      "color": "#06b6d4",
+      "builtIn": true
+    },
+    {
+      "id": "tieng-anh",
+      "name": "Tiếng Anh",
+      "icon": "🔤",
+      "color": "#10b981",
+      "builtIn": false
+    },
+    {
+      "id": "vat-ly",
+      "name": "Vật Lý",
+      "icon": "⚡",
+      "color": "#b0bc10",
+      "builtIn": false
+    }
+  ],
+  "questions": [],
+  "personalExams": []
 }
