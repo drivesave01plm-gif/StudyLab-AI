@@ -1,5 +1,725 @@
 {
-  "updatedAt": "2026-12-21",
-  "sets": [],
-  "reports": []
+  "schema": "studylab-community-v3",
+  "updatedAt": "2026-12-20T20:10:22.564Z",
+  "sets": [
+    {
+      "id": "USR-962520",
+      "title": "VNUA-Block1_2026_K71",
+      "subject": "vat-ly",
+      "subjectMeta": {
+        "id": "vat-ly",
+        "name": "Vật Lý",
+        "icon": "⚡",
+        "color": "#c4b617"
+      },
+      "grade": "Lớp 12",
+      "author": "BlackSword",
+      "source": "github",
+      "version": "1.0",
+      "description": "Đề cương cuối kì Vật Lý Đại Cương",
+      "difficulty": "Dễ",
+      "difficultyScore": 2,
+      "difficultyBy": "AI Gemini",
+      "difficultyReason": "Các câu hỏi chủ yếu tập trung vào việc kiểm tra kiến thức nền tảng, định nghĩa, công thức cơ bản và các quy ước trong nhiệt động lực học và điện học. Nội dung mang tính chất nhận biết và thông hiểu, không yêu cầu tính toán phức tạp hay tư duy chuyên sâu.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "downloads": 1,
+      "updatedAt": "2026-12-21",
+      "reviews": [],
+      "questions": [
+        {
+          "id": "AIIMP-MXW7H9S2-NRFW",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Trong công thức tính nội năng, đối với chất khí lưỡng nguyên tử như H2, O2, số bậc tự do i được lấy bằng bao nhiêu?",
+          "options": [
+            "i = 3",
+            "i = 5",
+            "i = 6",
+            "i = 4"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Theo tài liệu, đối với chất lưỡng nguyên tử (H2, O2...), số bậc tự do i = 5.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-893I",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Khi hệ nhận công từ bên ngoài (nén khí), giá trị của công A được quy ước như thế nào?",
+          "options": [
+            "A < 0",
+            "A = 0",
+            "A > 0",
+            "A có thể âm hoặc dương tùy nhiệt độ"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Theo quy ước trong tài liệu: A > 0 khi hệ nhận công từ bên ngoài, thể tích hệ giảm đi (nén khí).",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-ODRF",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Mối quan hệ giữa đơn vị Calo (cal) và Jun (J) được xác định như thế nào?",
+          "options": [
+            "1 J = 4,18 cal",
+            "4,18 J = 1 cal",
+            "1 J = 1 cal",
+            "10 J = 1 cal"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Tài liệu lưu ý: 4,18 J = 1 cal.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-HB2X",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Phát biểu nào sau đây là nội dung của nguyên lý I nhiệt động lực học?",
+          "options": [
+            "Nhiệt lượng không thể tự truyền từ vật lạnh sang vật nóng",
+            "Độ biến thiên nội năng của hệ bằng tổng đại số công và nhiệt lượng hệ nhận được",
+            "Không thể chế tạo được động cơ vĩnh cửu loại II",
+            "Hiệu suất của động cơ nhiệt luôn bằng 1"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Nguyên lý I phát biểu: Trong một quá trình hệ biến đổi, ta luôn có độ biến thiên nội năng của hệ bằng tổng đại số công và nhiệt lượng hệ nhận được (ΔU = A + Q).",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-ZGTU",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Ý nghĩa quan trọng nhất của nguyên lý I nhiệt động lực học là gì?",
+          "options": [
+            "Khẳng định nhiệt lượng luôn truyền từ vật nóng sang vật lạnh",
+            "Xác định chiều của các quá trình nhiệt",
+            "Khẳng định không thể có động cơ vĩnh cửu loại I",
+            "Chứng minh nhiệt lượng có thể chuyển hóa hoàn toàn thành công"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Ý nghĩa của nguyên lý I là: Không thể có động cơ vĩnh cửu loại I, muốn hệ sinh công cần cung cấp năng lượng cho hệ.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-8LFU",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Hạn chế của nguyên lý I nhiệt động lực học là gì?",
+          "options": [
+            "Không cho biết chiều truyền nhiệt trên thực tế",
+            "Không phân biệt được công và nhiệt lượng trong sự chuyển hóa",
+            "Không nêu được chất lượng của nguồn nhiệt",
+            "Tất cả các phương án trên"
+          ],
+          "answerIndex": 3,
+          "verifiedAnswer": 3,
+          "explanation": "Tài liệu liệt kê 3 hạn chế của nguyên lý I: không cho biết chiều truyền nhiệt, không phân biệt công và nhiệt lượng (về khả năng chuyển hóa hoàn toàn), và không nêu được chất lượng nguồn nhiệt.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-OGRB",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Phát biểu của Clausius về nguyên lý II nhiệt động lực học là gì?",
+          "options": [
+            "Nhiệt lượng không thể tự truyền từ nơi có nhiệt độ thấp đến nơi có nhiệt độ cao",
+            "Nhiệt lượng có thể tự truyền từ nơi lạnh sang nơi nóng",
+            "Công có thể chuyển hóa hoàn toàn thành nhiệt",
+            "Động cơ nhiệt có hiệu suất cực đại khi T1 = T2"
+          ],
+          "answerIndex": 0,
+          "verifiedAnswer": 0,
+          "explanation": "Phát biểu của Clausius: Nhiệt lượng không thể tự truyền từ nơi có nhiệt độ thấp đến nơi có nhiệt độ cao.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-YZPC",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Công thức tính hiệu suất của một động cơ nhiệt là gì?",
+          "options": [
+            "η = 1 + T2/T1",
+            "η = T2/T1",
+            "η = 1 - T2/T1",
+            "η = T1/T2 - 1"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Công thức tính hiệu suất động cơ nhiệt được nêu trong tài liệu là η = 1 - T2/T1.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-C5U4",
+          "subject": "vat-ly",
+          "chapter": "Điện trường tĩnh",
+          "type": "abcd",
+          "question": "Tại sao điện trường được gọi là một trường lực thế?",
+          "options": [
+            "Vì công của lực điện phụ thuộc vào hình dạng đường đi",
+            "Vì công của lực điện không phụ thuộc hình dạng đường dịch chuyển, chỉ phụ thuộc vị trí đầu và cuối",
+            "Vì nó luôn sinh công dương",
+            "Vì nó chỉ tồn tại quanh các điện tích đứng yên"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Tài liệu kết luận: Công của lực điện không phụ thuộc hình dạng đường dịch chuyển mà chỉ phụ thuộc vào vị trí đầu và vị trí cuối nên điện trường là một trường lực thế.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-KVN1",
+          "subject": "vat-ly",
+          "chapter": "Điện trường tĩnh",
+          "type": "abcd",
+          "question": "Điện thế gây ra bởi một điện tích điểm Q tại một vị trí được xác định bằng công thức nào?",
+          "options": [
+            "V = Q / (4πεε0r)",
+            "V = Q / (2πεε0r)",
+            "V = Q² / (4πεε0r)",
+            "V = Q / (4πεε0r²)"
+          ],
+          "answerIndex": 0,
+          "verifiedAnswer": 0,
+          "explanation": "Biểu thức tính điện thế trong tài liệu là V = Q / (4πεε0r).",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-8WMG",
+          "subject": "vat-ly",
+          "chapter": "Điện trường tĩnh",
+          "type": "abcd",
+          "question": "Hiệu điện thế giữa hai điểm M và N trong điện trường có giá trị bằng gì?",
+          "options": [
+            "Bằng công của lực điện trường dịch chuyển một đơn vị điện tích dương từ M đến N",
+            "Bằng tổng điện thế tại M và N",
+            "Bằng công của lực điện trường dịch chuyển điện tích Q từ M ra vô cùng",
+            "Bằng tích của cường độ điện trường và khoảng cách MN"
+          ],
+          "answerIndex": 0,
+          "verifiedAnswer": 0,
+          "explanation": "Tài liệu định nghĩa: Hiệu điện thế giữa 2 điểm M, N có giá trị bằng công của lực điện trường dịch chuyển một đơn vị điện tích dương (+1C) từ vị trí M đến vị trí N.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-4U91",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Đối với chất đơn nguyên tử như He, Ne, số bậc tự do i trong công thức nội năng là bao nhiêu?",
+          "options": [
+            "i = 1",
+            "i = 2",
+            "i = 3",
+            "i = 5"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Theo tài liệu, chất đơn nguyên tử (He, Ne...) lấy i = 3.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-QH4L",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Khi nhiệt độ của hệ tăng lên (ΔT > 0) thì nội năng của hệ biến đổi như thế nào?",
+          "options": [
+            "Nội năng giảm đi (ΔU < 0)",
+            "Nội năng không đổi (ΔU = 0)",
+            "Nội năng tăng lên (ΔU > 0)",
+            "Nội năng bằng 0"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Tài liệu ghi rõ: Nếu nhiệt độ của hệ tăng lên (ΔT > 0) thì nội năng của hệ tăng lên (ΔU > 0).",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-EE0E",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Phát biểu của Thomson về nguyên lý II nhiệt động lực học liên quan đến loại động cơ nào?",
+          "options": [
+            "Động cơ vĩnh cửu loại I",
+            "Động cơ vĩnh cửu loại II",
+            "Động cơ điện",
+            "Động cơ đốt trong"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Phát biểu của Thomson: Không thể chế tạo được động cơ vĩnh cửu loại II.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-DSE3",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Trong công thức tính nhiệt lượng Q = mcΔT, đại lượng 'c' được gọi là gì?",
+          "options": [
+            "Nhiệt năng",
+            "Nhiệt dung riêng",
+            "Nhiệt hóa hơi",
+            "Hệ số dẫn nhiệt"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Trong công thức Q = mcΔT, c là nhiệt dung riêng của chất cấu tạo nên hệ.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-F7U8",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Khi hệ tỏa nhiệt lượng cho bên ngoài, giá trị của Q được quy ước là:",
+          "options": [
+            "Q > 0",
+            "Q = 0",
+            "Q < 0",
+            "Q = 1"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Theo tài liệu: Q < 0 khi hệ tỏa nhiệt lượng cho bên ngoài.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-YEB3",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Hiệu suất η của động cơ nhiệt nằm trong khoảng giá trị nào?",
+          "options": [
+            "η > 1",
+            "η < 0",
+            "0 ≤ η ≤ 1",
+            "η luôn bằng 1"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Tài liệu nhận thấy: 0 ≤ η ≤ 1.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-7KZI",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Để hiệu suất η của động cơ nhiệt càng cao thì cần điều kiện gì về nhiệt độ?",
+          "options": [
+            "T1 càng thấp, T2 càng cao",
+            "T1 càng cao, T2 càng thấp",
+            "T1 và T2 bằng nhau",
+            "T1 và T2 đều càng thấp càng tốt"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Tài liệu nêu: Hiệu suất η càng cao khi nhiệt độ nguồn nóng (T1) càng cao và nhiệt độ nguồn lạnh (T2) càng thấp.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-7NY3",
+          "subject": "vat-ly",
+          "chapter": "Điện trường tĩnh",
+          "type": "abcd",
+          "question": "Môi trường vật chất đặc biệt bao quanh các điện tích đứng yên được gọi là gì?",
+          "options": [
+            "Từ trường",
+            "Trọng trường",
+            "Điện trường (trường tĩnh điện)",
+            "Quang trường"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Định nghĩa điện trường: Là môi trường vật chất đặc biệt bao quanh các điện tích đứng yên hoặc các vật tích điện.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7H9S2-22EX",
+          "subject": "vat-ly",
+          "chapter": "Nhiệt động lực học",
+          "type": "abcd",
+          "question": "Nếu áp suất p không đổi, công A được xác định theo công thức nào?",
+          "options": [
+            "A = p.ΔV",
+            "A = -p.ΔV",
+            "A = ΔU + Q",
+            "A = mcΔT"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Tài liệu ghi: Nếu áp suất p không đổi thì công được xác định theo công thức: A = -p.ΔV.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-W5TJ",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Đơn vị của điện thế và hiệu điện thế là gì?",
+          "options": [
+            "Ampe (A)",
+            "Vôn (V)",
+            "Vôn trên mét (V/m)",
+            "Cu-lông (C)"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Theo tài liệu, điện thế và hiệu điện thế có đơn vị là Vôn (V).",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-JZLY",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Đơn vị của điện thông trong hệ SI là gì?",
+          "options": [
+            "V/m",
+            "V.m",
+            "V",
+            "A"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Tài liệu ghi rõ: Đơn vị của điện thông là V.m.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-LIU6",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Độ lớn của điện thông gửi qua một diện tích S được xác định bằng đại lượng nào?",
+          "options": [
+            "Số đường sức điện vẽ qua S",
+            "Cường độ điện trường tại tâm S",
+            "Tổng điện tích nằm trên S",
+            "Hiệu điện thế giữa hai đầu S"
+          ],
+          "answerIndex": 0,
+          "verifiedAnswer": 0,
+          "explanation": "Điện thông gửi qua S có độ lớn xác định bằng số đường sức điện vẽ qua S.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-EY6E",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Theo định lý Ostrogradsky – Gauss, điện thông gửi qua một mặt kín bất kỳ bằng:",
+          "options": [
+            "Tổng đại số các điện tích bên ngoài mặt kín chia cho εε₀",
+            "Tích của các điện tích bên trong mặt kín",
+            "Tổng đại số các điện tích nằm trong mặt kín đó chia cho εε₀",
+            "Cường độ điện trường tại bề mặt nhân với diện tích"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Định lý O-G phát biểu: Điện thông gửi qua mặt kín bất kỳ bằng tổng đại số các điện tích nằm trong mặt kín đó chia cho tích của hằng số điện và hằng số điện môi.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-T7Z4",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Dòng điện được định nghĩa là:",
+          "options": [
+            "Sự chuyển động hỗn loạn của các hạt mang điện",
+            "Dòng dịch chuyển có hướng của các điện tích",
+            "Dòng dịch chuyển của các electron tự do",
+            "Sự đứng yên của các điện tích"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Khái niệm dòng điện: Là dòng dịch chuyển có hướng của các điện tích.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-AW6Y",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Chiều dòng điện được quy ước là:",
+          "options": [
+            "Chiều chuyển động của các electron",
+            "Chiều chuyển động của các hạt mang điện âm",
+            "Chiều chuyển động của các điện tích dương",
+            "Chiều từ cực âm sang cực dương của nguồn điện"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Chiều dòng điện được quy ước là chiều chuyển động của các điện tích dương.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-PAOK",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Bản chất dòng điện trong kim loại là dòng dịch chuyển có hướng của:",
+          "options": [
+            "Các ion dương",
+            "Các ion âm",
+            "Các lỗ trống",
+            "Các electron tự do"
+          ],
+          "answerIndex": 3,
+          "verifiedAnswer": 3,
+          "explanation": "Dòng điện trong kim loại là dòng dịch chuyển của các electron tự do.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-5K24",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Hạt tải điện trong chất bán dẫn bao gồm:",
+          "options": [
+            "Chỉ có electron tự do",
+            "Chỉ có lỗ trống",
+            "Electron tự do và lỗ trống",
+            "Ion dương và ion âm"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Dòng điện trong chất bán dẫn là dòng dịch chuyển của các electron và các lỗ trống.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-8ZE7",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Vai trò của nguồn điện trong mạch điện là:",
+          "options": [
+            "Tạo ra điện tích mới cho mạch",
+            "Tạo và duy trì dòng điện bằng cách tạo ra lực lạ",
+            "Tiêu thụ năng lượng điện",
+            "Làm giảm cường độ dòng điện"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Nguồn điện là thiết bị tạo và duy trì dòng điện trong mạch điện, có khả năng tạo một lực lạ để đưa các điện tích dịch chuyển.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-EQOV",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Công thức tính suất điện động (ξ) của nguồn điện là:",
+          "options": [
+            "ξ = q/A",
+            "ξ = A.q",
+            "ξ = A/q",
+            "ξ = F/q"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Suất điện động ξ của nguồn điện xác định bằng thương số giữa công A của lực lạ và độ lớn của điện tích đó q (ξ = A/q).",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-A7NY",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Diode bán dẫn được cấu tạo từ:",
+          "options": [
+            "Một khối bán dẫn loại p",
+            "Một khối bán dẫn loại n",
+            "Hai khối bán dẫn cùng loại ghép lại",
+            "Hai khối bán dẫn tạp chất khác loại (p và n) ghép lại"
+          ],
+          "answerIndex": 3,
+          "verifiedAnswer": 3,
+          "explanation": "Cấu tạo diode là linh kiện điện tử được cấu tạo từ 2 khối bán dẫn tạp chất khác loại (p và n) được ghép cạnh nhau.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-ZWXI",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Để phân cực thuận cho diode, ta cần nối:",
+          "options": [
+            "Cực dương nguồn với bán dẫn n, cực âm với bán dẫn p",
+            "Cực dương nguồn với bán dẫn p, cực âm với bán dẫn n",
+            "Cả hai cực nguồn với bán dẫn p",
+            "Cả hai cực nguồn với bán dẫn n"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Phân cực thuận cho diode: Cực dương của nguồn nối với bán dẫn p, cực âm nối với bán dẫn n.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-S92Q",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Đặc tính quan trọng nhất của diode bán dẫn là:",
+          "options": [
+            "Dẫn điện tốt theo cả hai chiều",
+            "Chỉ cho dòng điện đi qua theo một chiều nhất định",
+            "Cách điện hoàn toàn",
+            "Tăng cường độ dòng điện trong mạch"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Diode chỉ cho phép dòng điện đi qua nó theo một chiều (chiều thuận) mà không theo chiều ngược lại.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-JQOU",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Một trong những điều kiện để vật dẫn ở trạng thái cân bằng tĩnh điện là:",
+          "options": [
+            "Cường độ điện trường bên trong vật dẫn rất lớn",
+            "Cường độ điện trường tại mọi điểm bên trong vật dẫn bằng không",
+            "Điện tích tập trung ở tâm vật dẫn",
+            "Các điện tích chuyển động không ngừng bên trong"
+          ],
+          "answerIndex": 1,
+          "verifiedAnswer": 1,
+          "explanation": "Điều kiện cân bằng tĩnh điện: Véc tơ cường độ điện trường tại mọi điểm bên trong vật dẫn phải bằng không.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-J4LA",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Khi một vật dẫn ở trạng thái cân bằng tĩnh điện mang điện tích, điện tích đó sẽ:",
+          "options": [
+            "Phân bố đều khắp thể tích vật dẫn",
+            "Tập trung hoàn toàn ở tâm vật dẫn",
+            "Chỉ phân bố ở bề mặt của vật dẫn",
+            "Biến mất ngay lập tức"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Tính chất vật dẫn cân bằng tĩnh điện: Nếu vật dẫn mang điện thì điện tích chỉ phân bố ở bề mặt của vật dẫn.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-J7OO",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Đối với vật dẫn có hình dạng không đều, điện tích tập trung chủ yếu ở đâu?",
+          "options": [
+            "Ở những chỗ bằng phẳng",
+            "Ở những chỗ lồi lõm sâu",
+            "Ở những chỗ nhọn hơn trên bề mặt",
+            "Ở mặt trong của vật dẫn"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Nếu vật dẫn có hình dạng không đều thì điện tích tập trung chủ yếu ở những chỗ nhọn hơn trên bề mặt của vật dẫn.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-EI7O",
+          "subject": "vat-ly",
+          "chapter": "Từ trường",
+          "type": "abcd",
+          "question": "Lực Lorentz là lực do:",
+          "options": [
+            "Điện trường tác dụng lên điện tích đứng yên",
+            "Từ trường tác dụng lên điện tích đứng yên",
+            "Từ trường tác dụng lên điện tích chuyển động",
+            "Trọng trường tác dụng lên điện tích"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Lực Lorentz là lực của từ trường tác dụng lên một điện tích chuyển động trong từ trường đó.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-YNUR",
+          "subject": "vat-ly",
+          "chapter": "Từ trường",
+          "type": "abcd",
+          "question": "Để xác định chiều của lực Lorentz tác dụng lên một điện tích dương, ta sử dụng quy tắc:",
+          "options": [
+            "Quy tắc bàn tay phải",
+            "Quy tắc cái đinh ốc",
+            "Quy tắc bàn tay trái",
+            "Quy tắc nắm tay phải"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Chiều lực Lorentz được xác định theo quy tắc bàn tay trái.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-2FKK",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Mật độ dòng điện được xác định bằng:",
+          "options": [
+            "Điện lượng chuyển qua một đơn vị diện tích vuông góc với dòng điện trong một đơn vị thời gian",
+            "Tổng điện tích của dây dẫn",
+            "Tốc độ của các electron",
+            "Hiệu điện thế giữa hai đầu dây"
+          ],
+          "answerIndex": 0,
+          "verifiedAnswer": 0,
+          "explanation": "Mật độ dòng điện có giá trị bằng điện lượng chuyển qua một đơn vị diện tích đặt vuông góc với chiều dòng điện trong một đơn vị thời gian.",
+          "auditStatus": "ok"
+        },
+        {
+          "id": "AIIMP-MXW7HO9T-1VLH",
+          "subject": "vat-ly",
+          "chapter": "Điện trường và Dòng điện",
+          "type": "abcd",
+          "question": "Dòng điện không đổi là dòng điện có:",
+          "options": [
+            "Chiều thay đổi liên tục",
+            "Cường độ thay đổi theo thời gian",
+            "Chiều và cường độ không đổi theo thời gian",
+            "Điện lượng chuyển qua bằng không"
+          ],
+          "answerIndex": 2,
+          "verifiedAnswer": 2,
+          "explanation": "Dòng điện không đổi là dòng điện có chiều và cường độ không đổi theo thời gian.",
+          "auditStatus": "ok"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "id": "REP-18837",
+      "setId": "USR-962520",
+      "setTitle": "VNUA-Block1_2026_K71",
+      "questionId": "ALL",
+      "issueType": "Sai đáp án",
+      "detail": "xóa",
+      "reporter": "BlackSword",
+      "createdAt": "03:03:38 21/12/2026"
+    }
+  ]
 }
