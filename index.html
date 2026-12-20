@@ -4379,14 +4379,14 @@
 
     // --- IMPORT FILE (PDF / DOCX / TEXT / JSON) ---
     const MAX_IMPORT_FILE_SIZE = 100 * 1024 * 1024;
-    const MAX_IMPORT_PDF_PAGES = 30;
+    const MAX_IMPORT_PDF_PAGES = 100;
     function openImportModal() {
       const box = document.getElementById('importModalBody');
       box.innerHTML = `
         <div class="p-3.5 rounded-xl border border-brand-border bg-brand-light/50 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Tên đề *</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tên đề (tự lấy từ tên tệp nếu để trống)</label>
               <input id="impExamTitle" type="text" maxlength="120" placeholder="Ví dụ: Ôn tập chương 2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white" />
             </div>
             <div>
@@ -4405,7 +4405,7 @@
             <select id="impSubject" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">${renderSubjectSelectOptions(state.subjects[0]?.id || 'toan', false)}</select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Tải đề từ máy (.pdf, .docx, .txt, .csv, .json; tối đa 100 MB)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tải đề từ máy (.pdf, .docx, .txt, .csv, .json; tối đa 100 MB; PDF OCR tối đa 100 trang)</label>
             <input type="file" accept=".pdf,.docx,.doc,.txt,.csv,.json" onchange="handleImportFile(event)" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-light file:text-brand file:font-bold" />
           </div>
         </div>
@@ -4571,7 +4571,7 @@
           const imported = list.filter(q => q && typeof q.question === 'string').map(q => ({ ...q, subject: q.subject || subject }));
           if (!imported.length) { showToast('Không tìm thấy câu hỏi hợp lệ trong JSON.', 'warning'); return; }
           ensureMcqForQuestions(imported);
-          setImportTitleFromFilename(data.title || file.name);
+          setImportTitleFromFilename(file.name);
           const createExam = document.getElementById('impCreateExam')?.checked !== false;
           const result = saveImportedQuestions(imported, subject, document.getElementById('impExamTitle')?.value.trim() || '', createExam);
           closeImportModal();
