@@ -279,6 +279,22 @@
       background-color: rgba(30, 41, 59, 0.78) !important;
       color: #e2e8f0 !important;
     }
+    body[data-theme="dark"] .bg-blue-50,
+    body[data-theme="cyber"] .bg-blue-50 {
+      background-color: rgba(30, 58, 138, 0.22) !important;
+      color: #dbeafe !important;
+    }
+    body[data-theme="dark"] .bg-blue-100,
+    body[data-theme="cyber"] .bg-blue-100 {
+      background-color: rgba(30, 64, 175, 0.3) !important;
+      color: #dbeafe !important;
+    }
+    body[data-theme="dark"] .text-blue-900,
+    body[data-theme="cyber"] .text-blue-900 { color: #dbeafe !important; }
+    body[data-theme="dark"] .text-blue-800,
+    body[data-theme="cyber"] .text-blue-800 { color: #bfdbfe !important; }
+    body[data-theme="dark"] .border-blue-200,
+    body[data-theme="cyber"] .border-blue-200 { border-color: rgba(96, 165, 250, 0.36) !important; }
 
     body[data-theme="dark"] .text-slate-900,
     body[data-theme="cyber"] .text-slate-900 { color: #f8fafc !important; }
@@ -315,6 +331,16 @@
     body[data-theme="cyber"] input::placeholder,
     body[data-theme="cyber"] textarea::placeholder {
       color: #64748b !important;
+    }
+    body[data-theme="dark"] input[type="file"]::file-selector-button,
+    body[data-theme="cyber"] input[type="file"]::file-selector-button,
+    body[data-theme="dark"] input[type="file"]::-webkit-file-upload-button,
+    body[data-theme="cyber"] input[type="file"]::-webkit-file-upload-button {
+      background-color: #334155 !important;
+      color: #e2e8f0 !important;
+      border: 0 !important;
+      border-radius: 0.5rem;
+      padding: 0.25rem 0.75rem;
     }
 
     body[data-theme="dark"] .bg-emerald-50, body[data-theme="cyber"] .bg-emerald-50 {
@@ -1295,6 +1321,10 @@
       'COM-TOAN12-DE1', 'COM-TOAN10-DE1', 'COM-CNTT-CDS-DE2',
       'COM-VATLY12-DE1', 'COM-ENG-IELTS1', 'COM-HOA12-DE1'
     ]);
+    function isBundledSampleSet(set) {
+      const id = String(set?.id || '');
+      return LEGACY_DEMO_SET_IDS.has(id) || /^(?:TEST|SAMPLE|DEMO)[-_]/i.test(id);
+    }
     function normalizeHistoryItem(h) {
       if (!h || typeof h !== 'object') return null;
       const ts = Number(h.timestamp) || Date.now();
@@ -1810,8 +1840,8 @@
 
     function mergeCommunityCatalog(baseList, extraList) {
       const map = new Map();
-      (baseList || []).forEach(s => { if (s && s.id) map.set(s.id, JSON.parse(JSON.stringify(s))); });
-      (extraList || []).forEach(s => { if (s && s.id) map.set(s.id, JSON.parse(JSON.stringify(s))); });
+      (baseList || []).forEach(s => { if (s && s.id && !isBundledSampleSet(s)) map.set(s.id, JSON.parse(JSON.stringify(s))); });
+      (extraList || []).forEach(s => { if (s && s.id && !isBundledSampleSet(s)) map.set(s.id, JSON.parse(JSON.stringify(s))); });
       return [...map.values()];
     }
 
@@ -1885,7 +1915,7 @@
         const ext = safeLsGet(LS_EXT_SETS);
         state.externalSets = ext ? JSON.parse(ext) : [];
         if (!Array.isArray(state.externalSets)) state.externalSets = [];
-        state.externalSets = state.externalSets.filter(set => !LEGACY_DEMO_SET_IDS.has(set?.id));
+        state.externalSets = state.externalSets.filter(set => !isBundledSampleSet(set));
         state.externalSets.forEach(s => ensureMcqForQuestions(s.questions));
       } catch (e) { state.externalSets = []; }
 
@@ -1913,7 +1943,7 @@
       try {
         const cache = safeLsGet(LS_COMMUNITY_CACHE);
         const parsedCache = cache ? JSON.parse(cache) : [];
-        state.communityCatalog = mergeCommunityCatalog([], Array.isArray(parsedCache) ? parsedCache.filter(set => !LEGACY_DEMO_SET_IDS.has(set?.id)) : []);
+        state.communityCatalog = mergeCommunityCatalog([], Array.isArray(parsedCache) ? parsedCache.filter(set => !isBundledSampleSet(set)) : []);
       } catch (e) {
         state.communityCatalog = [];
       }

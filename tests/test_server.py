@@ -49,16 +49,19 @@ class EncryptedAccountAPITests(unittest.TestCase):
             return error.code, json.loads(error.read().decode("utf-8"))
 
     def test_sync_catalog_and_exam_files_are_served(self):
+        with self.opener.open(self.base_url + "/data/community-catalog.json") as response:
+            catalog = json.loads(response.read().decode("utf-8"))
+            self.assertEqual(response.status, 200)
+            self.assertEqual(catalog["sets"], [])
+
         for path in (
-            "/data/community-catalog.json",
             "/data/exams/toan/test-toan-01.json",
             "/data/exams/vat-ly/test-vat-ly-01.json",
             "/data/exams/tieng-anh/test-tieng-anh-01.json",
         ):
-            with self.opener.open(self.base_url + path) as response:
-                data = json.loads(response.read().decode("utf-8"))
-                self.assertEqual(response.status, 200)
-                self.assertTrue(data)
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                self.opener.open(self.base_url + path)
+            self.assertEqual(error.exception.code, 404)
 
     def test_registration_encrypts_vault_and_login_uses_password_hash(self):
         status, result = self.request_json("/api/register", {
